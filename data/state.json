@@ -1,13 +1,13 @@
 {
   "substack": {
-    "last_error": "https://unevenlyeven.substack.com/feed -> HTTP 403 (server=cloudflare cf-mitigated=challenge cf-ray=a619a7082d469850-DFW) <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/htm",
-    "failing_since": "2026-11-25T20:14:18.071Z",
+    "last_error": null,
+    "failing_since": null,
     "feeds": {
       "https://sump.substack.com/feed": {
-        "etag": "W/\"20398-K5SYr8p+vPCLNcyuigXbnFebye4\""
+        "etag": "W/\"20398-UP61sqmOGGWvfEp6BdBuFGYiyR4\""
       },
       "https://unevenlyeven.substack.com/feed": {
-        "etag": "W/\"193d9-5Ztnty7OhUOgJXKC4Se4qhzBkYY\""
+        "etag": "W/\"193d9-LXK37v+5lXXz3nZktW4XuxHZLog\""
       }
     }
   },
@@ -22,7 +22,7 @@
   "arena": {
     "last_error": null,
     "failing_since": null,
-    "cursor": "2026-11-26T01:07:10Z"
+    "cursor": "2026-11-28T19:56:56Z"
   },
   "manual": {
     "last_error": null,
