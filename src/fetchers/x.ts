@@ -12,12 +12,13 @@ export function parse(res: any, handle: string, now: string): Item[] {
     const rt = t.referenced_tweets?.find((r: any) => r.type === "retweeted");
     const from = rt && t.text.match(/^RT @(\w+)/)?.[1];
     const src = (rt && originals.get(rt.id)) || t; // a retweet shows the original's text and photos
+    const full = src.note_tweet ?? src; // posts over 280 characters: `text` is cut, the whole text and its links are in note_tweet
     return item({
       id: `x:${t.id}`,
       source: "x",
       type: "post",
       kind: rt ? "reblog" : "post",
-      text: expand(src === t && rt ? t.text.replace(/^RT @\w+:\s*/, "") : src.text, src.entities?.urls ?? []),
+      text: expand(src === t && rt ? t.text.replace(/^RT @\w+:\s*/, "") : full.text, full.entities?.urls ?? []),
       meta: rt ? fromMeta(from, `https://x.com/${from}`) : t.in_reply_to_user_id ? { reply_to: handle } : {}, // replies to others are excluded by the query, so a reply here is to myself: a thread
       url: `https://x.com/${handle}/status/${t.id}`,
       published_at: new Date(t.created_at).toISOString(),
@@ -34,7 +35,7 @@ const x: Fetcher = async (cfg, prev) => {
   const q = new URLSearchParams({
     max_results: "100",
     exclude: "replies",
-    "tweet.fields": "created_at,attachments,in_reply_to_user_id,entities,referenced_tweets",
+    "tweet.fields": "created_at,attachments,in_reply_to_user_id,entities,referenced_tweets,note_tweet",
     expansions: "attachments.media_keys,referenced_tweets.id", // the second one returns the retweeted posts (extra post reads)
     "media.fields": "url,type",
   });

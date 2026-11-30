@@ -303,3 +303,11 @@ test("substack: full text and photos come from content:encoded, keyed like the s
   assert.deepEqual([...full.keys()], ["substack:sump:hello"]);
   assert.deepEqual(full.get("substack:sump:hello"), { text: "big\n\none & two", images: ["https://i/a.jpg"] });
 });
+
+test("x: a long post uses note_tweet, for my own posts and retweeted ones", () => {
+  const long = { text: "the whole long post https://t.co/n", entities: { urls: [{ url: "https://t.co/n", expanded_url: "https://example.org/n" }] } };
+  const at = "2026-10-27T10:00:00.000Z";
+  const [own, re] = x.parse({ data: [{ id: "1", text: "the whole…", note_tweet: long, created_at: at }, { id: "2", text: "RT @bob: the whole…", created_at: at, referenced_tweets: [{ type: "retweeted", id: "3" }] }],
+    includes: { tweets: [{ id: "3", text: "the whole…", note_tweet: long }] } }, "me", NOW);
+  assert.deepEqual([own.text, re.text], ["the whole long post https://example.org/n", "the whole long post https://example.org/n"]);
+});
