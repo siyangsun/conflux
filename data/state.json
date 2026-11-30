@@ -1,7 +1,7 @@
 {
   "substack": {
-    "last_error": null,
-    "failing_since": null,
+    "last_error": "https://unevenlyeven.substack.com/feed -> HTTP 403 (server=cloudflare cf-mitigated=challenge cf-ray=a62c4153ae2f5a44-LAX) <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/htm",
+    "failing_since": "2026-11-30T19:28:19.906Z",
     "feeds": {
       "https://sump.substack.com/feed": {
         "etag": "W/\"20398-UP61sqmOGGWvfEp6BdBuFGYiyR4\""
@@ -196,7 +196,7 @@
     }
   },
   "github": {
-    "cursor": "2026-11-27",
+    "cursor": "2026-11-29",
     "last_error": null,
     "failing_since": null
   },
@@ -208,7 +208,7 @@
   "lastfm": {
     "last_error": null,
     "failing_since": null,
-    "cursor": "2026-11-27"
+    "cursor": "2026-11-29"
   },
   "rss": {
     "last_error": null,
