@@ -4,6 +4,34 @@
     "images": [],
     "tags": [],
     "visibility": "public",
+    "meta": {
+      "repos": [
+        {
+          "name": "the-glimmering",
+          "url": "https://github.com/siyangsun/the-glimmering",
+          "count": 19
+        },
+        {
+          "name": "conflux",
+          "url": "https://github.com/siyangsun/conflux",
+          "count": 1
+        }
+      ]
+    },
+    "id": "github:commits:2026-11-30",
+    "source": "github",
+    "type": "commits",
+    "title": "20 commits in 2 repos",
+    "text": "the-glimmering (19)\nconflux (1)",
+    "url": "https://github.com/siyangsun",
+    "published_at": "2026-11-30T21:19:12.000Z",
+    "fetched_at": "2026-12-01T21:59:42.711Z"
+  },
+  {
+    "kind": "activity",
+    "images": [],
+    "tags": [],
+    "visibility": "public",
     "meta": {},
     "id": "lastfm:plays:2026-11-29",
     "source": "lastfm",
