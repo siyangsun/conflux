@@ -22,7 +22,7 @@
   "arena": {
     "last_error": null,
     "failing_since": null,
-    "cursor": "2026-11-28T19:56:56Z"
+    "cursor": "2026-12-02T15:27:03Z"
   },
   "manual": {
     "last_error": null,
@@ -196,12 +196,12 @@
     }
   },
   "github": {
-    "cursor": "2026-11-30",
+    "cursor": "2026-12-01",
     "last_error": null,
     "failing_since": null
   },
   "x": {
-    "cursor": "2127970023029481641",
+    "cursor": "2128153729455235581",
     "last_error": null,
     "failing_since": null
   },
