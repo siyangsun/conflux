@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploy_retry.outputs.page_url || steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -61,7 +61,7 @@ jobs:
             for n in 1 2 3; do git pull --rebase && git push && exit 0; sleep $((n * 5)); done; exit 1
           fi
       # Pushes and manual runs always deploy. A scheduled run deploys only if something changed, or if the previous run failed
-      # (e.g. a hung Pages deploy left the site behind the data); otherwise it stops here: no build, no deploy.
+      # (e.g. a hung Pages deploy left the site behind the data; the retry lives here, not in-job: deploy-pages can't find the artifact again after a timeout); otherwise it stops here: no build, no deploy.
       - id: gate
         env:
           GH_TOKEN: ${{ github.token }}
@@ -77,17 +77,5 @@ jobs:
       - id: deploy
         if: steps.gate.outputs.go == 'true'
         uses: actions/deploy-pages@v4
-        continue-on-error: true # a hung Pages deployment fails here; retry once below
         with:
           timeout: 240000 # 4 min instead of the 10 min default
-      - name: Cancel stuck Pages deployments
-        if: steps.deploy.outcome == 'failure'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          for sha in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=3" --jq '.[].sha'); do
-            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/deployments/$sha/cancel" || true
-          done
-      - id: deploy_retry
-        if: steps.deploy.outcome == 'failure'
-        uses: actions/deploy-pages@v4
