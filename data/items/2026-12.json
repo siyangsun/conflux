@@ -1,5 +1,52 @@
 [
   {
+    "kind": "activity",
+    "images": [],
+    "tags": [],
+    "visibility": "public",
+    "meta": {
+      "repos": [
+        {
+          "name": "the-glimmering",
+          "url": "https://github.com/siyangsun/the-glimmering",
+          "count": 14
+        },
+        {
+          "name": "conflux",
+          "url": "https://github.com/siyangsun/conflux",
+          "count": 1
+        }
+      ]
+    },
+    "id": "github:commits:2026-12-02",
+    "source": "github",
+    "type": "commits",
+    "title": "15 commits in 2 repos",
+    "text": "the-glimmering (14)\nconflux (1)",
+    "url": "https://github.com/siyangsun",
+    "published_at": "2026-12-03T02:35:37.000Z",
+    "fetched_at": "2026-12-03T08:55:10.714Z"
+  },
+  {
+    "kind": "reblog",
+    "images": [],
+    "tags": [],
+    "visibility": "public",
+    "meta": {
+      "reblog_from": "unevenlyeven",
+      "account": "unevenlyeven",
+      "account_url": "https://x.com/unevenlyeven"
+    },
+    "id": "x:2128196345349750810",
+    "source": "x",
+    "type": "post",
+    "text": "you are not the droplet you are the tap",
+    "url": "https://x.com/unevenlyeven/status/2128196345349750810",
+    "published_at": "2026-12-02T18:35:23.000Z",
+    "fetched_at": "2026-12-03T08:55:10.869Z",
+    "rev": "2"
+  },
+  {
     "kind": "post",
     "images": [],
     "tags": [],
