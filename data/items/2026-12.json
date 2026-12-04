@@ -1,5 +1,30 @@
 [
   {
+    "kind": "reblog",
+    "images": [
+      "https://d2w9rnfcy7mm78.cloudfront.net/53773351/original_77e0ff71770a0a09671390bb4918ab1e.png?1796333695"
+    ],
+    "tags": [],
+    "visibility": "public",
+    "meta": {
+      "block_type": "Link",
+      "own": true,
+      "source_url": "https://www.artstudentsleague.org/apply",
+      "channel": {
+        "title": "☉ device transfer clipboard",
+        "url": "https://www.are.na/siyang/device-transfer-clipboard"
+      }
+    },
+    "id": "arena:112090386",
+    "source": "arena",
+    "type": "block",
+    "title": "Open Applications | Art Students League",
+    "text": "Deadline:",
+    "url": "https://www.are.na/block/53773351",
+    "published_at": "2026-12-03T21:34:47.000Z",
+    "fetched_at": "2026-12-04T06:57:35.723Z"
+  },
+  {
     "kind": "activity",
     "images": [],
     "tags": [],
