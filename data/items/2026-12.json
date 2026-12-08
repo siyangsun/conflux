@@ -1,5 +1,28 @@
 [
   {
+    "kind": "activity",
+    "images": [],
+    "tags": [],
+    "visibility": "public",
+    "meta": {
+      "repos": [
+        {
+          "name": "the-glimmering",
+          "url": "https://github.com/siyangsun/the-glimmering",
+          "count": 5
+        }
+      ]
+    },
+    "id": "github:commits:2026-12-07",
+    "source": "github",
+    "type": "commits",
+    "title": "5 commits in 1 repo",
+    "text": "the-glimmering (5)",
+    "url": "https://github.com/siyangsun/the-glimmering",
+    "published_at": "2026-12-07T22:57:35.000Z",
+    "fetched_at": "2026-12-08T14:12:17.332Z"
+  },
+  {
     "kind": "reblog",
     "images": [
       "https://d2w9rnfcy7mm78.cloudfront.net/53773351/original_77e0ff71770a0a09671390bb4918ab1e.png?1796333695"
