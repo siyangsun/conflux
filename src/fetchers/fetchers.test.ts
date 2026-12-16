@@ -5,6 +5,7 @@ import * as substack from "./substack.ts";
 import * as tumblr from "./tumblr.ts";
 import * as soundcloud from "./soundcloud.ts";
 import * as rss from "./rss.ts";
+import { dueDaily } from "../feed.ts";
 import * as youtube from "./youtube.ts";
 import * as synesthesia from "./synesthesia.ts";
 
@@ -327,4 +328,13 @@ test("rss: titled posts are teasers unless the feed is marked full", () => {
   const xml = `<rss><channel><item><title>T</title><guid>g</guid><pubDate>Tue, 27 Oct 2026 20:00:00 GMT</pubDate><description>${body}</description></item></channel></rss>`;
   assert.equal(rss.parse(xml, NOW, "m")[0].text.length, 300);
   assert.equal(rss.parse(xml, NOW, "pi.fyi", true)[0].text, body);
+});
+
+test("dueDaily: 20h since the last check on schedule, always by hand, never on push", () => {
+  const at = Date.parse(NOW), prev = { checked_at: NOW };
+  assert.equal(dueDaily(prev, "schedule", at + 19 * 3600_000), false);
+  assert.equal(dueDaily(prev, "schedule", at + 20 * 3600_000), true);
+  assert.equal(dueDaily({}, "schedule", at), true);
+  assert.equal(dueDaily(prev, "workflow_dispatch", at), true);
+  assert.equal(dueDaily({}, "push", at), false);
 });

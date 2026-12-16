@@ -1,12 +1,13 @@
 import { config } from "../config.ts";
+import { dueDaily } from "../feed.ts";
 import type { Fetcher, Item } from "../types.ts";
 import { clientId, parseLikes } from "./soundcloud.ts";
 
 // Likes of the main account (the unofficial web API, see clientId), as reblogs dated when I liked them. Likes of my own music are skipped.
-// Daily: scheduled runs only in the 13:07 UTC slot, manual runs always, pushes never. Cursor = newest like's created_at; pages go back to it (or one page on the first run).
+// Checked once a day (dueDaily). Cursor = newest like's created_at; pages go back to it (or one page on the first run).
 const likes: Fetcher = async (cfg, prev) => {
-  const ev = process.env.GITHUB_EVENT_NAME, d = new Date();
-  if (ev === "push" || (ev === "schedule" && !(d.getUTCHours() === 13 && d.getUTCMinutes() < 20))) return { items: [], state: {} };
+  if (!dueDaily(prev)) return { items: [], state: {} };
+  const d = new Date();
   const cid = await clientId();
   const items: Item[] = [];
   let cursor = prev.cursor, first = true;
@@ -19,7 +20,7 @@ const likes: Fetcher = async (cfg, prev) => {
     if (first) cursor = collection[0].created_at; // newest like
     url = prev.cursor && next_href && collection.at(-1).created_at > prev.cursor ? `${next_href}&client_id=${cid}` : undefined;
   }
-  return { items, state: { cursor } };
+  return { items, state: { cursor, checked_at: d.toISOString() } };
 };
 
 export default likes;

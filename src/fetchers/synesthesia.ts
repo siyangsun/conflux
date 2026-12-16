@@ -1,4 +1,4 @@
-import { get, item, iso } from "../feed.ts";
+import { dueDaily, get, item, iso } from "../feed.ts";
 import type { Fetcher, Item } from "../types.ts";
 
 // My public Synesthesia Club notes (music journal), read from the profile page's server-rendered Next.js payload; there is no public API.
@@ -24,13 +24,13 @@ export function parse(html: string, now: string, url: string): Item[] {
   });
 }
 
-// Daily: scheduled runs only in the 13:07 UTC slot, manual runs always, pushes never.
+// Checked once a day (dueDaily).
 const synesthesia: Fetcher = async (cfg, prev) => {
-  const ev = process.env.GITHUB_EVENT_NAME, d = new Date();
-  if (ev === "push" || (ev === "schedule" && !(d.getUTCHours() === 13 && d.getUTCMinutes() < 20))) return { items: [], state: {} };
+  if (!dueDaily(prev)) return { items: [], state: {} };
   const url = `https://www.synesthesia.club/profile/${cfg.user_id}/tags`;
   const r = await get(url, prev);
-  return r ? { items: parse(r.text, new Date().toISOString(), url), state: r.cache } : { items: [], state: {} };
+  const now = new Date().toISOString();
+  return { items: r ? parse(r.text, now, url) : [], state: { ...r?.cache, checked_at: now } };
 };
 
 export default synesthesia;

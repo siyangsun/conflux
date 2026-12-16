@@ -27,6 +27,7 @@ export type SourceState = {
   feeds?: Record<string, { etag?: string; last_modified?: string }>; // sources with several feeds: cache headers per URL
   cursor?: string; // source-specific high-water mark (Are.na: channel updated_at, X: since_id)
   hashes?: Record<string, string>; // Quartz: page slug -> content fingerprint
+  checked_at?: string; // once-a-day sources: when they last ran (see dueDaily). Saved with the next commit, never makes one.
   last_error?: string | null;
   failing_since?: string | null;
 };

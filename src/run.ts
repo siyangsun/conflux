@@ -16,10 +16,7 @@ const state: Record<string, SourceState> = JSON.parse(readFileSync(STATE, "utf8"
 const now = new Date().toISOString();
 
 for (const n of Object.keys(config.sources)) if (!fetchers[n]) console.error(`::warning::config has source "${n}" but src/fetchers/${n}.ts does not exist`);
-// Sources marked "hourly" only run in the first 20 minutes of each hour on scheduled runs (the :07 slot of the 15-minute cron).
-// Pushes and manual runs always run everything. Stateless on purpose: remembering "last checked" would mean a commit per check.
-const off = process.env.GITHUB_EVENT_NAME === "schedule" && new Date().getUTCMinutes() >= 20;
-const jobs = Object.entries<Record<string, any>>(config.sources).filter(([n, c]) => c.enabled && fetchers[n] && !(off && c.hourly));
+const jobs = Object.entries<Record<string, any>>(config.sources).filter(([n, c]) => c.enabled && fetchers[n]);
 // One failing source never stops the others: allSettled, log, keep its old cursor.
 // A missing config key fails the source like any fetch error, so it reaches the failure-issue flow.
 const t0 = performance.now(), took: Record<string, number> = {}; // per-source wall time (sources run in parallel)

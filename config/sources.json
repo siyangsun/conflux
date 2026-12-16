@@ -12,8 +12,7 @@
       "names": [
         "sump",
         "unevenlyeven"
-      ],
-      "hourly": true
+      ]
     },
     "tumblr": {
       "enabled": true,
@@ -45,12 +44,10 @@
         "11167186",
         "1761519321",
         "374439605"
-      ],
-      "hourly": true
+      ]
     },
     "soundcloud_likes": {
       "enabled": true,
-      "hourly": true,
       "user_id": "11167186"
     },
     "github": {
@@ -59,17 +56,14 @@
     },
     "lastfm": {
       "enabled": true,
-      "username": "siyangsun",
-      "hourly": true
+      "username": "siyangsun"
     },
     "synesthesia": {
       "enabled": true,
-      "hourly": true,
       "user_id": "ed006551-d470-423a-ae3f-ee3484df52da"
     },
     "rss": {
       "enabled": true,
-      "hourly": true,
       "skip": ["bluesky:c4996a7a5ce3"],
       "feeds": [
         {

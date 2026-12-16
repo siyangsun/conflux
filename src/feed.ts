@@ -21,6 +21,11 @@ export const realTitle = (title: string, text: string) =>
 export const fromMeta = (name: string | undefined, url: string) => ({ reblog_from: name, account: name, account_url: url });
 export const iso = (d: string) => new Date(d).toISOString();
 
+// Once-a-day sources. Pushes never check, manual runs always do; scheduled runs check when the last check is 20+ hours old.
+// Not a time-of-day window: GitHub delays and drops scheduled runs. 20 rather than 24 so checks don't drift later each day.
+export const dueDaily = (prev: SourceState, event = process.env.GITHUB_EVENT_NAME, now = Date.now()) =>
+  event !== "push" && (event !== "schedule" || !prev.checked_at || now - Date.parse(prev.checked_at) >= 20 * 3600_000);
+
 // Conditional GET using stored ETag / Last-Modified; a 304 means nothing new.
 export async function get(url: string, prev: SourceState) {
   const headers: Record<string, string> = { "user-agent": UA };
