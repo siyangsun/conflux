@@ -18,6 +18,21 @@
     "images": [],
     "tags": [],
     "visibility": "public",
+    "meta": {},
+    "id": "pi.fyi:41125eeaf395",
+    "source": "pi.fyi",
+    "type": "post",
+    "title": "Tidal Memory Exo",
+    "text": "mindblowingly transportive concept album, takes me vividly to from a rusty soaked shore in a place that never existed to an impossibly deep blue in a place that feels like it did",
+    "url": "https://www.pi.fyi/rec/62dc84e",
+    "published_at": "2026-12-16T05:01:28.000Z",
+    "fetched_at": "2026-12-16T23:08:41.947Z"
+  },
+  {
+    "kind": "post",
+    "images": [],
+    "tags": [],
+    "visibility": "public",
     "meta": {
       "reply_to": "unevenlyeven"
     },
@@ -42,6 +57,28 @@
     "url": "https://x.com/unevenlyeven/status/2132873217995919720",
     "published_at": "2026-12-15T16:19:36.000Z",
     "fetched_at": "2026-12-16T02:53:44.589Z"
+  },
+  {
+    "kind": "post",
+    "images": [],
+    "tags": [],
+    "visibility": "public",
+    "meta": {
+      "account": "smurf_account",
+      "account_url": "https://soundcloud.com/smurf_account"
+    },
+    "id": "soundcloud:2457255303",
+    "source": "soundcloud",
+    "type": "audio",
+    "title": "wish u were here",
+    "text": "",
+    "url": "https://soundcloud.com/smurf_account/wish-u-were-here",
+    "published_at": "2026-12-15T05:16:52.000Z",
+    "fetched_at": "2026-12-16T23:08:41.939Z",
+    "embed": {
+      "provider": "soundcloud",
+      "id": "https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fsmurf_account%2Fwish-u-were-here"
+    }
   },
   {
     "kind": "post",
