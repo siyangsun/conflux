@@ -79,6 +79,11 @@
         {
           "source": "medium",
           "url": "https://siyangsun.medium.com/feed"
+        },
+        {
+          "source": "pi.fyi",
+          "url": "https://www.pi.fyi/u/siyang/rss/xml",
+          "full": true
         }
       ]
     },

@@ -4,6 +4,7 @@ import { htmlToText, imagesOf } from "../text.ts";
 import * as substack from "./substack.ts";
 import * as tumblr from "./tumblr.ts";
 import * as soundcloud from "./soundcloud.ts";
+import * as rss from "./rss.ts";
 import * as youtube from "./youtube.ts";
 import * as synesthesia from "./synesthesia.ts";
 
@@ -319,4 +320,11 @@ test("synesthesia: public notes from the Next.js payload", () => {
   const items = synesthesia.parse(html, NOW, "https://p");
   assert.deepEqual(items.map((i) => [i.id, i.title, i.text, i.url]), [["synesthesia:a-1", "Song — Artist", "my note", "https://open.spotify.com/track/abc"]]);
   assert.throws(() => synesthesia.parse("<html></html>", NOW, "https://p"));
+});
+
+test("rss: titled posts are teasers unless the feed is marked full", () => {
+  const body = "x".repeat(400);
+  const xml = `<rss><channel><item><title>T</title><guid>g</guid><pubDate>Tue, 27 Oct 2026 20:00:00 GMT</pubDate><description>${body}</description></item></channel></rss>`;
+  assert.equal(rss.parse(xml, NOW, "m")[0].text.length, 300);
+  assert.equal(rss.parse(xml, NOW, "pi.fyi", true)[0].text, body);
 });
