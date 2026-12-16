@@ -5,6 +5,7 @@ import * as substack from "./substack.ts";
 import * as tumblr from "./tumblr.ts";
 import * as soundcloud from "./soundcloud.ts";
 import * as youtube from "./youtube.ts";
+import * as synesthesia from "./synesthesia.ts";
 
 const NOW = "2026-10-28T00:00:00Z";
 
@@ -310,4 +311,12 @@ test("x: a long post uses note_tweet, for my own posts and retweeted ones", () =
   const [own, re] = x.parse({ data: [{ id: "1", text: "the whole…", note_tweet: long, created_at: at }, { id: "2", text: "RT @bob: the whole…", created_at: at, referenced_tweets: [{ type: "retweeted", id: "3" }] }],
     includes: { tweets: [{ id: "3", text: "the whole…", note_tweet: long }] } }, "me", NOW);
   assert.deepEqual([own.text, re.text], ["the whole long post https://example.org/n", "the whole long post https://example.org/n"]);
+});
+
+test("synesthesia: public notes from the Next.js payload", () => {
+  const note = (id: string, pub: boolean) => ({ id, created_at: "2026-02-12T18:08:07.449+00:00", media_id: "abc", content: [], public: pub, media_type: "song", text_content: "Song/:/:/:Artist/:/:/:Album/:/:/:my note", isrc: "X1" });
+  const html = `<script>self.__next_f.push([1,${JSON.stringify(JSON.stringify({ notes: [note("a-1", true), note("b-2", false)] }))}])</script>`;
+  const items = synesthesia.parse(html, NOW, "https://p");
+  assert.deepEqual(items.map((i) => [i.id, i.title, i.text, i.url]), [["synesthesia:a-1", "Song — Artist", "my note", "https://open.spotify.com/track/abc"]]);
+  assert.throws(() => synesthesia.parse("<html></html>", NOW, "https://p"));
 });
