@@ -81,6 +81,28 @@
     }
   },
   {
+    "kind": "reblog",
+    "images": [],
+    "tags": [],
+    "visibility": "public",
+    "meta": {
+      "block_type": "Text",
+      "own": true,
+      "channel": {
+        "title": "⍕ site stratigraphy",
+        "url": "https://www.are.na/siyang/site-stratigraphy"
+      }
+    },
+    "id": "arena:113066966",
+    "source": "arena",
+    "type": "block",
+    "title": "https://x.com/divakarhebbar/status/2132525525247631451",
+    "text": "the comments under old songs on youtube are the most human place on the internet. came across a comment from 16 years ago in very colloquial kannada. a woman wrote that she'd lost her husband the day before, that this was his favourite song and that she'd keep coming back to this comment section for as long as she lived.\n\n@divakarhebbar",
+    "url": "https://www.are.na/block/54321396",
+    "published_at": "2026-12-14T17:47:08.000Z",
+    "fetched_at": "2026-12-17T00:20:26.246Z"
+  },
+  {
     "kind": "post",
     "images": [],
     "tags": [],
@@ -123,6 +145,103 @@
     "url": "https://x.com/unevenlyeven/status/2132512786525684038",
     "published_at": "2026-12-14T16:27:23.000Z",
     "fetched_at": "2026-12-14T21:16:22.173Z"
+  },
+  {
+    "kind": "post",
+    "images": [],
+    "tags": [],
+    "visibility": "public",
+    "meta": {},
+    "id": "arena:channel:6135394",
+    "source": "arena",
+    "type": "channel",
+    "title": "☉ personality test results",
+    "text": "",
+    "url": "https://www.are.na/siyang/personality-test-results-hxm6jdyiyro",
+    "published_at": "2026-12-13T16:31:02.000Z",
+    "fetched_at": "2026-12-17T00:20:26.246Z"
+  },
+  {
+    "kind": "reblog",
+    "images": [
+      "https://d2w9rnfcy7mm78.cloudfront.net/54282694/original_4c9e2c134c0a2a1a78bb182ed3ce2cab.png?1797179370"
+    ],
+    "tags": [],
+    "visibility": "public",
+    "meta": {
+      "block_type": "Link",
+      "own": true,
+      "source_url": "https://siyangsun.github.io/courtyard/gear-i-use",
+      "channel": {
+        "title": "☉ miscellaneous list of lists (of lists?)",
+        "url": "https://www.are.na/siyang/miscellaneous-list-of-lists-of-lists"
+      }
+    },
+    "id": "arena:112984484",
+    "source": "arena",
+    "type": "block",
+    "title": "Gear I Use",
+    "text": "Hardware I do most personal stuff on my windows PC build which is a small form factor pc, with compromises made to fit an RTX3070 (which I barely use) and 1.5TBs of NVMe storage (which I kind of use).",
+    "url": "https://www.are.na/block/54282694",
+    "published_at": "2026-12-13T16:29:19.000Z",
+    "fetched_at": "2026-12-17T00:20:26.246Z"
+  },
+  {
+    "kind": "reblog",
+    "images": [],
+    "tags": [],
+    "visibility": "public",
+    "meta": {
+      "block_type": "Text",
+      "own": true,
+      "channel": {
+        "title": "⍕ hypothetical home heuristics",
+        "url": "https://www.are.na/siyang/hypothetical-home-heuristics"
+      }
+    },
+    "id": "arena:112984460",
+    "source": "arena",
+    "type": "block",
+    "text": "where will i paint the most?",
+    "url": "https://www.are.na/block/54282680",
+    "published_at": "2026-12-13T16:28:19.000Z",
+    "fetched_at": "2026-12-17T00:20:26.246Z"
+  },
+  {
+    "kind": "reblog",
+    "images": [],
+    "tags": [],
+    "visibility": "public",
+    "meta": {
+      "block_type": "Text",
+      "own": true,
+      "channel": {
+        "title": "⍕ hypothetical home heuristics",
+        "url": "https://www.are.na/siyang/hypothetical-home-heuristics"
+      }
+    },
+    "id": "arena:112984457",
+    "source": "arena",
+    "type": "block",
+    "text": "which place gets me the most excited?",
+    "url": "https://www.are.na/block/54282678",
+    "published_at": "2026-12-13T16:28:16.000Z",
+    "fetched_at": "2026-12-17T00:20:26.246Z"
+  },
+  {
+    "kind": "post",
+    "images": [],
+    "tags": [],
+    "visibility": "public",
+    "meta": {},
+    "id": "arena:channel:6135376",
+    "source": "arena",
+    "type": "channel",
+    "title": "⍕ hypothetical home heuristics",
+    "text": "",
+    "url": "https://www.are.na/siyang/hypothetical-home-heuristics",
+    "published_at": "2026-12-13T16:26:22.000Z",
+    "fetched_at": "2026-12-17T00:20:26.246Z"
   },
   {
     "kind": "post",
