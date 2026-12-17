@@ -258,6 +258,28 @@
     "fetched_at": "2026-12-12T22:40:17.323Z"
   },
   {
+    "kind": "reblog",
+    "images": [],
+    "tags": [],
+    "visibility": "public",
+    "meta": {
+      "account": "cranessssss",
+      "account_url": "https://soundcloud.com/cranessssss"
+    },
+    "id": "soundcloud:2386127976",
+    "source": "soundcloud",
+    "type": "audio",
+    "title": "3000 years",
+    "text": "",
+    "url": "https://soundcloud.com/cranessssss/3000-years",
+    "published_at": "2026-12-11T22:24:55.000Z",
+    "fetched_at": "2026-12-17T01:56:40.084Z",
+    "embed": {
+      "provider": "soundcloud",
+      "id": "https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fcranessssss%2F3000-years"
+    }
+  },
+  {
     "kind": "activity",
     "images": [],
     "tags": [],
@@ -307,6 +329,160 @@
     "url": "https://x.com/unevenlyeven/status/2131112580924035299",
     "published_at": "2026-12-10T19:43:28.000Z",
     "fetched_at": "2026-12-10T23:58:06.504Z"
+  },
+  {
+    "kind": "reblog",
+    "images": [],
+    "tags": [],
+    "visibility": "public",
+    "meta": {
+      "account": "rapper-606501021",
+      "account_url": "https://soundcloud.com/rapper-606501021"
+    },
+    "id": "soundcloud:1359398458",
+    "source": "soundcloud",
+    "type": "audio",
+    "title": "Style xxxxxxxxxxxxxxx",
+    "text": "",
+    "url": "https://soundcloud.com/rapper-606501021/sadpipeupblackout2k22-xxxxxxxxxxxxxxxxxxxx",
+    "published_at": "2026-12-09T05:57:56.000Z",
+    "fetched_at": "2026-12-17T01:56:40.084Z",
+    "embed": {
+      "provider": "soundcloud",
+      "id": "https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Frapper-606501021%2Fsadpipeupblackout2k22-xxxxxxxxxxxxxxxxxxxx"
+    }
+  },
+  {
+    "kind": "reblog",
+    "images": [],
+    "tags": [],
+    "visibility": "public",
+    "meta": {
+      "account": "reklus1ve",
+      "account_url": "https://soundcloud.com/reklus1ve"
+    },
+    "id": "soundcloud:2264568911",
+    "source": "soundcloud",
+    "type": "audio",
+    "title": "swords2 - i don't even wanna know prod rek",
+    "text": "",
+    "url": "https://soundcloud.com/reklus1ve/swords2-i-dont-even-wanna-know",
+    "published_at": "2026-12-09T05:57:35.000Z",
+    "fetched_at": "2026-12-17T01:56:40.084Z",
+    "embed": {
+      "provider": "soundcloud",
+      "id": "https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Freklus1ve%2Fswords2-i-dont-even-wanna-know"
+    }
+  },
+  {
+    "kind": "reblog",
+    "images": [],
+    "tags": [],
+    "visibility": "public",
+    "meta": {
+      "account": "mechanicalcollective",
+      "account_url": "https://soundcloud.com/mechanicalcollective"
+    },
+    "id": "soundcloud:2222340200",
+    "source": "soundcloud",
+    "type": "audio",
+    "title": "POO_DATA",
+    "text": "",
+    "url": "https://soundcloud.com/mechanicalcollective/poo_data",
+    "published_at": "2026-12-09T05:57:21.000Z",
+    "fetched_at": "2026-12-17T01:56:40.084Z",
+    "embed": {
+      "provider": "soundcloud",
+      "id": "https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fmechanicalcollective%2Fpoo_data"
+    }
+  },
+  {
+    "kind": "reblog",
+    "images": [],
+    "tags": [],
+    "visibility": "public",
+    "meta": {
+      "account": "kawaiiigangster",
+      "account_url": "https://soundcloud.com/kawaiiigangster"
+    },
+    "id": "soundcloud:2414580066",
+    "source": "soundcloud",
+    "type": "audio",
+    "title": "vanish prod lazydoll",
+    "text": "",
+    "url": "https://soundcloud.com/kawaiiigangster/vanish-prod-lazydoll-7",
+    "published_at": "2026-12-09T05:55:32.000Z",
+    "fetched_at": "2026-12-17T01:56:40.084Z",
+    "embed": {
+      "provider": "soundcloud",
+      "id": "https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fkawaiiigangster%2Fvanish-prod-lazydoll-7"
+    }
+  },
+  {
+    "kind": "reblog",
+    "images": [],
+    "tags": [],
+    "visibility": "public",
+    "meta": {
+      "account": "ryanhemsworth",
+      "account_url": "https://soundcloud.com/ryanhemsworth"
+    },
+    "id": "soundcloud:2352201791",
+    "source": "soundcloud",
+    "type": "audio",
+    "title": "Atypical (feat. allie)",
+    "text": "",
+    "url": "https://soundcloud.com/ryanhemsworth/atypical-feat-allie",
+    "published_at": "2026-12-09T05:52:49.000Z",
+    "fetched_at": "2026-12-17T01:56:40.084Z",
+    "embed": {
+      "provider": "soundcloud",
+      "id": "https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fryanhemsworth%2Fatypical-feat-allie"
+    }
+  },
+  {
+    "kind": "reblog",
+    "images": [],
+    "tags": [],
+    "visibility": "public",
+    "meta": {
+      "account": "drogasdrogas",
+      "account_url": "https://soundcloud.com/drogasdrogas"
+    },
+    "id": "soundcloud:2336696243",
+    "source": "soundcloud",
+    "type": "audio",
+    "title": "如果我明天就死了",
+    "text": "",
+    "url": "https://soundcloud.com/drogasdrogas/if-i-die",
+    "published_at": "2026-12-08T21:48:08.000Z",
+    "fetched_at": "2026-12-17T01:56:40.084Z",
+    "embed": {
+      "provider": "soundcloud",
+      "id": "https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fdrogasdrogas%2Fif-i-die"
+    }
+  },
+  {
+    "kind": "reblog",
+    "images": [],
+    "tags": [],
+    "visibility": "public",
+    "meta": {
+      "account": "kassioproject",
+      "account_url": "https://soundcloud.com/kassioproject"
+    },
+    "id": "soundcloud:2395114254",
+    "source": "soundcloud",
+    "type": "audio",
+    "title": "Ninajirachi - iPod Touch (Kassio Project Bootleg Remix) | FREE DOWNLOAD",
+    "text": "",
+    "url": "https://soundcloud.com/kassioproject/ipodtouchremix",
+    "published_at": "2026-12-08T21:46:52.000Z",
+    "fetched_at": "2026-12-17T01:56:40.084Z",
+    "embed": {
+      "provider": "soundcloud",
+      "id": "https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fkassioproject%2Fipodtouchremix"
+    }
   },
   {
     "kind": "activity",
