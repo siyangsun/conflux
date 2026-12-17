@@ -1,6 +1,6 @@
 {
   "substack": {
-    "last_error": "https://unevenlyeven.substack.com/feed -> HTTP 403 (server=cloudflare cf-mitigated=challenge cf-ray=a6b2502d09925876-DFW) <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/htm",
+    "last_error": "https://unevenlyeven.substack.com/feed -> HTTP 403 (server=cloudflare cf-mitigated=challenge cf-ray=a6b480c72c1e4644-DFW) <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/htm",
     "failing_since": "2026-11-30T19:28:19.906Z",
     "feeds": {
       "https://sump.substack.com/feed": {
@@ -29,8 +29,8 @@
     "failing_since": null
   },
   "quartz": {
-    "etag": "W/\"6b05f9a3-2870a\"",
-    "last_modified": "Tue, 24 Nov 2026 20:54:59 GMT",
+    "etag": "W/\"6b236515-2870a\"",
+    "last_modified": "Thu, 17 Dec 2026 04:29:09 GMT",
     "hashes": {
       "AI-is-a-collage": "85ad1714f497",
       "MMO-mechanics-are-glue-work": "dd807f872aa2",
@@ -196,7 +196,7 @@
     }
   },
   "github": {
-    "cursor": "2026-12-15",
+    "cursor": "2026-12-16",
     "last_error": null,
     "failing_since": null
   },
@@ -217,7 +217,7 @@
       "https://siyangsun.medium.com/feed": {},
       "https://bsky.app/profile/siyang.bsky.social/rss": {},
       "https://www.pi.fyi/u/siyang/rss/xml": {
-        "last_modified": "Thu, 17 Dec 2026 01:56:40 GMT"
+        "last_modified": "Thu, 17 Dec 2026 08:19:23 GMT"
       }
     }
   },
