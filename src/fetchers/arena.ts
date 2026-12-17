@@ -81,9 +81,9 @@ const arena: Fetcher = async (cfg, prev) => {
   const { open, cursor } = sinceCursor(channels, prev.cursor);
   const now = new Date().toISOString();
   const items: Item[] = channelPosts(channels, me, now); // deduped by id, so re-listing old channels is harmless
-  for (const ch of open) {
+  for (const ch of open) { // by slug: since Dec 2026, /channels/<numeric id> gets a Cloudflare 403
     // ponytail: page 1 only, newest position first; reordering a channel by hand or >100 adds between runs can miss items. Deep history: one-off backfill script.
-    const r = await api(`/channels/${ch.id}/contents?user_id=${me}&sort=position_desc&per=100`);
+    const r = await api(`/channels/${ch.slug}/contents?user_id=${me}&sort=position_desc&per=100`);
     items.push(...parse(r.data, ch, me, now));
   }
   // persist: a moved cursor must be saved even when nothing new was added, or the same channels get re-read next run.

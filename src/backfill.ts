@@ -68,7 +68,7 @@ const jobs: Record<string, () => Promise<Item[]>> = {
       more = r.meta.has_more_pages;
       for (const ch of r.data.filter((c: any) => c.visibility !== "private")) {
         for (let page = 1, next = true; next; page++) {
-          const b = await api(`/channels/${ch.id}/contents?user_id=${me}&per=100&page=${page}`);
+          const b = await api(`/channels/${ch.slug}/contents?user_id=${me}&per=100&page=${page}`);
           next = b.meta?.has_more_pages;
           for (const i of parseArena(b.data, ch, me, now)) if (i.meta.own) own.add(i.id);
         }
