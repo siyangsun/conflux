@@ -1,5 +1,22 @@
 [
   {
+    "kind": "post",
+    "images": [
+      "https://files.pi.fyi/cdn-cgi/image/quality=70,format=webp/etc/images/vhddvznd4zrfrnd8198r90mg/original.jpg"
+    ],
+    "tags": [],
+    "visibility": "public",
+    "meta": {},
+    "id": "pi.fyi:3b6b6f033af3",
+    "source": "pi.fyi",
+    "type": "post",
+    "title": "THIS IS SPA TOWN!",
+    "text": "grilled chicken burger no chips or drink or nothing",
+    "url": "https://www.pi.fyi/rec/bb676c1",
+    "published_at": "2026-12-18T23:48:13.000Z",
+    "fetched_at": "2026-12-19T00:56:52.214Z"
+  },
+  {
     "kind": "reblog",
     "images": [],
     "tags": [],
