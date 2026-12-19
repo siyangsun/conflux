@@ -2,6 +2,30 @@
   {
     "kind": "reblog",
     "images": [
+      "https://d2w9rnfcy7mm78.cloudfront.net/53695307/original_7b677a5cb30246f78d1da3b4b2eba255.png?1796235839"
+    ],
+    "tags": [],
+    "visibility": "public",
+    "meta": {
+      "block_type": "Link",
+      "source_url": "https://jfxr.frozenfractal.com/",
+      "channel": {
+        "title": "☉ tinker tools",
+        "url": "https://www.are.na/siyang/tinker-tools"
+      }
+    },
+    "id": "arena:113535302",
+    "source": "arena",
+    "type": "block",
+    "title": "jfxr",
+    "text": "Create new sound",
+    "url": "https://www.are.na/block/53695307",
+    "published_at": "2026-12-19T15:31:36.000Z",
+    "fetched_at": "2026-12-19T17:33:03.735Z"
+  },
+  {
+    "kind": "reblog",
+    "images": [
       "https://d2w9rnfcy7mm78.cloudfront.net/54562913/original_fecbebef060c24662cd3a6ff3e49ef79.png?1797642149"
     ],
     "tags": [],
