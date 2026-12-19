@@ -1,5 +1,30 @@
 [
   {
+    "kind": "reblog",
+    "images": [
+      "https://d2w9rnfcy7mm78.cloudfront.net/54562913/original_fecbebef060c24662cd3a6ff3e49ef79.png?1797642149"
+    ],
+    "tags": [],
+    "visibility": "public",
+    "meta": {
+      "block_type": "Link",
+      "own": true,
+      "source_url": "https://ysia.world/bubblegum/",
+      "channel": {
+        "title": "☉ device transfer clipboard",
+        "url": "https://www.are.na/siyang/device-transfer-clipboard"
+      }
+    },
+    "id": "arena:113503350",
+    "source": "arena",
+    "type": "block",
+    "title": "bubblegum - free pitch editor plug-in (VST3, AU)",
+    "text": "bubblegum is a free pitch editor plug-in: retune, move and stretch notes how you like them, chords too. AU and VST3 for mac, windows and linux.",
+    "url": "https://www.are.na/block/54562913",
+    "published_at": "2026-12-19T01:02:22.000Z",
+    "fetched_at": "2026-12-19T06:04:48.280Z"
+  },
+  {
     "kind": "post",
     "images": [
       "https://files.pi.fyi/cdn-cgi/image/quality=70,format=webp/etc/images/vhddvznd4zrfrnd8198r90mg/original.jpg"
