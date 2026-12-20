@@ -1,7 +1,7 @@
 {
   "substack": {
-    "last_error": null,
-    "failing_since": null,
+    "last_error": "https://sump.substack.com/feed -> HTTP 403 (server=cloudflare cf-mitigated=challenge cf-ray=a6d1821da8544224-SEA) <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/htm",
+    "failing_since": "2026-12-20T20:48:24.116Z",
     "feeds": {
       "https://sump.substack.com/feed": {
         "etag": "W/\"20398-T7rmyaqyn0Vrcu44U6fQivLqvEA\""
@@ -22,7 +22,7 @@
   "arena": {
     "last_error": null,
     "failing_since": null,
-    "cursor": "2026-12-20T00:29:50Z"
+    "cursor": "2026-12-20T18:28:22Z"
   },
   "manual": {
     "last_error": null,
@@ -201,7 +201,7 @@
     "failing_since": null
   },
   "x": {
-    "cursor": "2133309218363203661",
+    "cursor": "2134736743517802503",
     "last_error": null,
     "failing_since": null
   },
@@ -217,7 +217,7 @@
       "https://siyangsun.medium.com/feed": {},
       "https://bsky.app/profile/siyang.bsky.social/rss": {},
       "https://www.pi.fyi/u/siyang/rss/xml": {
-        "last_modified": "Sun, 20 Dec 2026 08:25:16 GMT"
+        "last_modified": "Sun, 20 Dec 2026 20:48:24 GMT"
       }
     }
   },
@@ -225,11 +225,11 @@
     "last_error": null,
     "failing_since": null,
     "cursor": "2026-12-18T22:01:28Z",
-    "checked_at": "2026-12-19T20:29:01.275Z"
+    "checked_at": "2026-12-20T20:48:24.246Z"
   },
   "synesthesia": {
     "last_error": null,
     "failing_since": null,
-    "checked_at": "2026-12-19T20:29:01.819Z"
+    "checked_at": "2026-12-20T20:48:25.126Z"
   }
 }
