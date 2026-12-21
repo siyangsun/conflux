@@ -1,6 +1,6 @@
 {
   "substack": {
-    "last_error": "https://unevenlyeven.substack.com/feed -> HTTP 403 (server=cloudflare cf-mitigated=challenge cf-ray=a6d46d84de03ec64-SEA) <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/htm",
+    "last_error": "https://sump.substack.com/feed -> HTTP 403 (server=cloudflare cf-mitigated=challenge cf-ray=a6da101fae01ace2-MSP) <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/htm",
     "failing_since": "2026-12-20T20:48:24.116Z",
     "feeds": {
       "https://sump.substack.com/feed": {
@@ -22,15 +22,15 @@
   "arena": {
     "last_error": null,
     "failing_since": null,
-    "cursor": "2026-12-20T21:37:43Z"
+    "cursor": "2026-12-21T20:32:02Z"
   },
   "manual": {
     "last_error": null,
     "failing_since": null
   },
   "quartz": {
-    "etag": "W/\"6b236515-2870a\"",
-    "last_modified": "Thu, 17 Dec 2026 04:29:09 GMT",
+    "etag": "W/\"6b2986fe-2870a\"",
+    "last_modified": "Mon, 21 Dec 2026 20:07:26 GMT",
     "hashes": {
       "AI-is-a-collage": "85ad1714f497",
       "MMO-mechanics-are-glue-work": "dd807f872aa2",
@@ -201,7 +201,7 @@
     "failing_since": null
   },
   "x": {
-    "cursor": "2134736743517802503",
+    "cursor": "2135122441739575506",
     "last_error": null,
     "failing_since": null
   },
@@ -217,7 +217,7 @@
       "https://siyangsun.medium.com/feed": {},
       "https://bsky.app/profile/siyang.bsky.social/rss": {},
       "https://www.pi.fyi/u/siyang/rss/xml": {
-        "last_modified": "Mon, 21 Dec 2026 05:18:38 GMT"
+        "last_modified": "Mon, 21 Dec 2026 21:43:28 GMT"
       }
     }
   },
@@ -225,11 +225,11 @@
     "last_error": null,
     "failing_since": null,
     "cursor": "2026-12-18T22:01:28Z",
-    "checked_at": "2026-12-20T20:48:24.246Z"
+    "checked_at": "2026-12-21T21:43:26.937Z"
   },
   "synesthesia": {
     "last_error": null,
     "failing_since": null,
-    "checked_at": "2026-12-20T20:48:25.126Z"
+    "checked_at": "2026-12-21T21:43:27.697Z"
   }
 }
