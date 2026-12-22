@@ -18,6 +18,8 @@ export function parse(html: string, now: string, url: string): Item[] {
       title: `${song} — ${artist}`,
       text: body.join("/:/:/:"),
       url: n.media_type === "song" ? `https://open.spotify.com/track/${n.media_id}` : url,
+      // the note itself, on my track page (other notes: url is already on synesthesia)
+      meta: n.media_type === "song" ? { post_url: url.replace(/tags$/, `tracks/${n.media_id}`) } : {},
       published_at: iso(n.created_at),
       fetched_at: now,
     });

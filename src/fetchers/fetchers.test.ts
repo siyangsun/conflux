@@ -318,7 +318,8 @@ test("x: a long post uses note_tweet, for my own posts and retweeted ones", () =
 test("synesthesia: public notes from the Next.js payload", () => {
   const note = (id: string, pub: boolean) => ({ id, created_at: "2026-02-12T18:08:07.449+00:00", media_id: "abc", content: [], public: pub, media_type: "song", text_content: "Song/:/:/:Artist/:/:/:Album/:/:/:my note", isrc: "X1" });
   const html = `<script>self.__next_f.push([1,${JSON.stringify(JSON.stringify({ notes: [note("a-1", true), note("b-2", false)] }))}])</script>`;
-  const items = synesthesia.parse(html, NOW, "https://p");
+  const items = synesthesia.parse(html, NOW, "https://p/tags");
+  assert.equal(items[0].meta.post_url, "https://p/tracks/abc");
   assert.deepEqual(items.map((i) => [i.id, i.title, i.text, i.url]), [["synesthesia:a-1", "Song — Artist", "my note", "https://open.spotify.com/track/abc"]]);
   assert.throws(() => synesthesia.parse("<html></html>", NOW, "https://p"));
 });

@@ -18,8 +18,8 @@ test("clip cuts at a word with an ellipsis, and leaves short text alone", () => 
   assert.equal(clip("a\n b", 80), "a b");
 });
 
-test("synesthesia dates link to the note's track page; the title keeps the Spotify link", () => {
-  const i = { id: "synesthesia:1", source: "synesthesia", type: "post", kind: "post", title: "a — b", text: "", url: "https://open.spotify.com/track/abc123", published_at: "2026-01-01T00:00:00Z", fetched_at: "2026-01-01T00:00:00Z", images: [], tags: [], visibility: "public", meta: {} } as Parameters<typeof renderItem>[0];
+test("synesthesia dates link to the note (meta.post_url); the title keeps the Spotify link", () => {
+  const i = { id: "synesthesia:1", source: "synesthesia", type: "post", kind: "post", title: "a — b", text: "", url: "https://open.spotify.com/track/abc123", published_at: "2026-01-01T00:00:00Z", fetched_at: "2026-01-01T00:00:00Z", images: [], tags: [], visibility: "public", meta: { post_url: "https://www.synesthesia.club/profile/u/tracks/abc123" } } as Parameters<typeof renderItem>[0];
   assert.equal(hasPage(i), false);
   assert.match(entryUrl(i), /\/tracks\/abc123$/);
   const html = renderItem(i);
