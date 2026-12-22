@@ -1,5 +1,5 @@
 import type { Item } from "../types.ts";
-import { abs, BASE, BUILT, DESC, entryUrl, esc, flat, hasPage, permalink, SITE, title } from "./render.ts";
+import { abs, BASE, BUILT, DESC, entryUrl, esc, flat, permalink, SITE, title } from "./render.ts";
 
 // A feed lives at `<dir>feed.xml` (Atom) and `<dir>feed.json` (JSON Feed 1.1): dir "/" is the aggregate, "/source/x/" one source.
 export const feedLinks = (dir: string, name = SITE) =>
@@ -24,7 +24,7 @@ export const jsonFeed = (latest: Item[], dir = "/", name = SITE) => JSON.stringi
   items: latest.map((i) => ({
     id: abs(permalink(i)),
     url: entryUrl(i),
-    external_url: hasPage(i) && /^https?:\/\//i.test(i.url) ? i.url : undefined,
+    external_url: i.url !== entryUrl(i) && /^https?:\/\//i.test(i.url) ? i.url : undefined, // the title's link, when url above is something else
     title: i.title,
     content_text: flat(i),
     date_published: i.published_at,

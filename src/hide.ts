@@ -1,6 +1,6 @@
 // Hide items from the site without deleting them, so syncs don't add them back:
 //   npm run hide -- <link> [<link>...]          (add --undo to show them again)
-// A link is an item page on the deployed site or localhost (matched by its /p/<slug>/ part), an item's original link, or an item id.
+// A link is an item page on the deployed site or localhost (matched by its /p/<slug>/ part), an item's original link (or its date's link), or an item id.
 import { loadAll, update } from "./store.ts";
 import { slug } from "./build/render.ts";
 import type { Item } from "./types.ts";
@@ -8,7 +8,7 @@ import type { Item } from "./types.ts";
 export function match(arg: string, items: Item[]): Item[] {
   const s = arg.match(/\/p\/([^/?#]+)/)?.[1];
   const bySlug = s ? items.filter((i) => slug(i.id) === s) : [];
-  return bySlug.length ? bySlug : items.filter((i) => i.id === arg || i.url === arg); // e.g. a substack /p/ link is an original link, not a site page
+  return bySlug.length ? bySlug : items.filter((i) => i.id === arg || i.url === arg || i.meta.post_url === arg); // e.g. a substack /p/ link is an original link, not a site page
 }
 
 if (process.argv[1]?.endsWith("hide.ts")) {

@@ -1,4 +1,6 @@
 import { test } from "node:test";
+import { match } from "../hide.ts";
+import { jsonFeed } from "./feeds.ts";
 import assert from "node:assert/strict";
 import { clip, entryUrl, hasPage, paragraphs, renderItem } from "./render.ts";
 
@@ -22,6 +24,8 @@ test("synesthesia dates link to the note (meta.post_url); the title keeps the Sp
   const i = { id: "synesthesia:1", source: "synesthesia", type: "post", kind: "post", title: "a — b", text: "", url: "https://open.spotify.com/track/abc123", published_at: "2026-01-01T00:00:00Z", fetched_at: "2026-01-01T00:00:00Z", images: [], tags: [], visibility: "public", meta: { post_url: "https://www.synesthesia.club/profile/u/tracks/abc123" } } as Parameters<typeof renderItem>[0];
   assert.equal(hasPage(i), false);
   assert.match(entryUrl(i), /\/tracks\/abc123$/);
+  assert.equal(JSON.parse(jsonFeed([i])).items[0].external_url, i.url);
+  assert.deepEqual(match(String(i.meta.post_url), [i]), [i]);
   const html = renderItem(i);
   assert.match(html, /href="https:\/\/www\.synesthesia\.club\/profile\/[\w-]+\/tracks\/abc123" rel="noopener"><time/);
   assert.match(html, /<h2><a href="https:\/\/open\.spotify\.com\/track\/abc123"/);
