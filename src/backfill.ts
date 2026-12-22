@@ -1,16 +1,16 @@
-// One-off history import, past what the live feeds return: `node src/backfill.ts [youtube|soundcloud|quartz|github|arena|tumblr|lastfm]...` (default: all except the one-off fixes `arena-own` and `lastfm-format`, which you name explicitly).
+// One-off history import, past what the live feeds return: `node src/backfill.ts [youtube|soundcloud|quartz|github|arena|tumblr|lastfm]...` (default: all).
 // Safe to re-run: items are deduped by id like any fetch.
 import { execFileSync } from "node:child_process";
 import { config } from "./config.ts";
 import { get, UA } from "./feed.ts";
 import { clientId, parseApi as parseSoundcloudApi, parseLikes } from "./fetchers/soundcloud.ts";
 import { addDays, commitDates, dayOf, digests, listRepos } from "./fetchers/github.ts";
-import { api, channelPosts, parse as parseArena } from "./fetchers/arena.ts";
+import { api, channelPosts } from "./fetchers/arena.ts";
 import { fromHistory } from "./fetchers/quartz.ts";
 import { parseWatch } from "./fetchers/youtube.ts";
 import { parseApi as parseTumblr } from "./fetchers/tumblr.ts";
 import { allPlays, page as lastfmPage, parse as parseLastfm, playDigests } from "./fetchers/lastfm.ts";
-import { addItems, loadAll, update } from "./store.ts";
+import { addItems, loadAll } from "./store.ts";
 import type { Item } from "./types.ts";
 
 const sources = config.sources;
@@ -59,45 +59,6 @@ const jobs: Record<string, () => Promise<Item[]>> = {
     }
     return channelPosts(channels, me, now);
   },
-  // Flags existing Are.na items for blocks I created (meta.own), so they read "posted to" not "saved to". Every page of every channel; ~1 request per 100 blocks.
-  async "arena-own"() {
-    const me = (await api(`/users/${sources.arena.username}`)).id as number;
-    const own = new Set<string>();
-    for (let cp = 1, more = true; more; cp++) {
-      const r = await api(`/users/${sources.arena.username}/contents?type=Channel&per=100&page=${cp}`);
-      more = r.meta.has_more_pages;
-      for (const ch of r.data.filter((c: any) => c.visibility !== "private")) {
-        for (let page = 1, next = true; next; page++) {
-          const b = await api(`/channels/${ch.slug}/contents?user_id=${me}&per=100&page=${page}`);
-          next = b.meta?.has_more_pages;
-          for (const i of parseArena(b.data, ch, me, now)) if (i.meta.own) own.add(i.id);
-        }
-      }
-    }
-    // update() replaces meta wholesale, so merge per item (ponytail: reloads the store each time; fine for a one-off)
-    const stored = new Map(loadAll().map((i) => [i.id, i]));
-    let n = 0;
-    for (const id of own) if (stored.has(id)) n += update(new Set([id]), { meta: { ...stored.get(id)!.meta, own: true } });
-    console.log(`arena-own: flagged ${n} of ${own.size}`);
-    return [];
-  },
-  // Offline: rewrites old digest text ("Artist (3): a, b ×2") into the new format without refetching. Songs are split only when the per-song counts add up to the
-  // artist's count (a comma inside a title always overshoots), else they stay inline. No rev is set, so a real `lastfm` backfill still replaces these.
-  async "lastfm-format"() {
-    const convert = (line: string) => {
-      const m = line.match(/^(.+?) \((\d+)\): (.+)$/);
-      if (!m) return line;
-      const parts = m[3].split(", ").map((p) => p.match(/^(.*) ×(\d+)$/) ?? [p, p, "1"]);
-      const song = (p: string[]) => (+p[2] > 1 ? `${p[1]} (${p[2]})` : p[1]);
-      if (parts.length === 1) return `**${m[1]}** (${m[2]}): ${parts[0][1]}`;
-      if (parts.reduce((n, p) => n + +p[2], 0) === +m[2]) return `**${m[1]}** (${m[2]})` + parts.map((p) => `\n- ${song(p)}`).join("");
-      return `**${m[1]}** (${m[2]}): ${m[3].replace(/ ×(\d+)/g, " ($1)")}`;
-    };
-    let n = 0;
-    for (const i of loadAll().filter((i) => i.id.startsWith("lastfm:plays:") && !i.rev && !i.text.startsWith("**"))) n += update(new Set([i.id]), { text: i.text.split("\n").map(convert).join("\n") });
-    console.log(`lastfm-format: converted ${n}`);
-    return [];
-  },
   // Every post via the Tumblr API, 20 per request (the RSS feed stops at ~20). Needs TUMBLR_API_KEY in the environment (your OAuth consumer key; never commit it).
   // TUMBLR_BLOG=<name> imports another blog of mine instead, reblogs only (a one-off for an old blog: nothing is added to the config or the live fetch).
   async tumblr() {
@@ -145,8 +106,7 @@ const jobs: Record<string, () => Promise<Item[]>> = {
   },
 };
 
-const oneOff = ["arena-own", "lastfm-format"];
-for (const name of process.argv.length > 2 ? process.argv.slice(2) : Object.keys(jobs).filter((n) => !oneOff.includes(n))) {
+for (const name of process.argv.length > 2 ? process.argv.slice(2) : Object.keys(jobs)) {
   const items = await jobs[name]();
   console.log(`${name}: found ${items.length}, added ${addItems(items).added.length}`);
 }

@@ -4,7 +4,7 @@ import { fullPosts } from "../fetchers/substack.ts";
 import { loadAll } from "../store.ts";
 import type { Item } from "../types.ts";
 import { atom, feedLinks, jsonFeed } from "./feeds.ts";
-import { abs, BASE, clip, DESC, entryUrl, esc, flat, hasPage, lead, NOUN, page, permalink, renderItem, searchText, SITE, slug, title } from "./render.ts";
+import { abs, BASE, clip, DESC, entryUrl, esc, flat, hasPage, lead, page, permalink, renderItem, searchText, SITE, slug, sourceRows, title } from "./render.ts";
 
 const OUT = "_site";
 const PAGE = 50;
@@ -67,9 +67,8 @@ const groups = (key: (i: Item) => string[]) => {
   for (const i of items) for (const k of key(i)) if (slug(k)) (m.get(slug(k)) ?? m.set(slug(k), { label: k, list: [] }).get(slug(k))!).list.push(i);
   return [...m].sort((a, b) => b[1].list.length - a[1].list.length);
 };
-// Sources in NOUN get a second row for just their reblogs ("soundcloud likes"); SoundCloud's own row then holds only its uploads. Any other source is one row.
-const bySource = [...groups((i) => (i.kind === "reblog" && i.source === "soundcloud" ? [] : [i.source])), ...groups((i) => (i.kind === "reblog" && NOUN[i.source] ? [`${i.source} ${NOUN[i.source]}`] : []))]
-  .sort((a, b) => b[1].list.length - a[1].list.length);
+// Sources, with a second row for the reblogs of some (see sourceRows).
+const bySource = groups(sourceRows);
 const byType = groups((i) => [i.type]);
 const byTag = groups((i) => [...new Set(i.tags.filter(slug))]);
 for (const [s, { label, list }] of bySource) {

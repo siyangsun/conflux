@@ -11,8 +11,9 @@ export function loadAll(dir = DIR): Item[] {
       .filter((f) => /^\d{4}-\d{2}\.json$/.test(f))
       .flatMap((f) => JSON.parse(readFileSync(`${dir}/${f}`, "utf8")) as Item[])
       .sort(byNewest);
-  } catch {
-    return [];
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === "ENOENT") return []; // nothing stored yet
+    throw e; // an unreadable shard must stop the run: treating it as empty would overwrite healthy months
   }
 }
 

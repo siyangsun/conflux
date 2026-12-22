@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { addItems, loadAll } from "./store.ts";
 import type { Item } from "./types.ts";
@@ -27,4 +27,11 @@ test("replaces an item only when rev changes, moves it between shards, and remov
   assert.deepEqual(loadAll(dir).map((i) => [i.text, i.published_at.slice(0, 7)]), [["edited", "2026-10"]]);
   assert.equal(addItems([], dir, ["t:1", "t:nope"]).changed, 1);
   assert.deepEqual(loadAll(dir), []);
+});
+
+test("a corrupted shard stops the run instead of reading as an empty store", () => {
+  const dir = mkdtempSync(`${tmpdir()}/store-`);
+  writeFileSync(`${dir}/2026-01.json`, "<<<<<<< conflict");
+  assert.throws(() => loadAll(dir), SyntaxError);
+  assert.deepEqual(loadAll(`${dir}/missing`), []);
 });

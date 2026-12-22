@@ -91,9 +91,14 @@ const dateLink = (i: Item) => {
   return hasPage(i) ? `<a href="${permalink(i)}">${t}</a>` : safe(url) !== "#" ? `<a href="${esc(url)}" rel="noopener">${t}</a>` : t;
 };
 
-// Sources whose reblogs get their own browse row and page, named for what they are ("soundcloud likes"). Sources not listed keep everything under one row.
-export const NOUN: Record<string, string> = { soundcloud: "likes", x: "retweets", tumblr: "reblogs", lastfm: "loved" };
-export const sourcePage = (i: Item) => slug(i.kind === "reblog" && NOUN[i.source] ? `${i.source} ${NOUN[i.source]}` : i.source);
+// A reblog from a source with a `noun` also gets its own browse row and page, named for it ("soundcloud likes").
+const reblogRow = (i: Item) => (i.kind === "reblog" && SRC[i.source]?.noun ? `${i.source} ${SRC[i.source].noun}` : undefined);
+export const sourcePage = (i: Item) => slug(reblogRow(i) ?? i.source);
+// The browse rows an item is listed under. `split` sources keep those reblogs out of their own row, which then holds only my posts.
+export const sourceRows = (i: Item) => {
+  const row = reblogRow(i);
+  return !row ? [i.source] : SRC[i.source].split ? [row] : [i.source, row];
+};
 
 // What happened, as a lead-in for the meta line; `s` is the linked source name.
 export const lead = (i: Item, s: string) =>
@@ -106,18 +111,17 @@ export const lead = (i: Item, s: string) =>
   : SRC[i.source]?.lead?.(i, s) ?? (i.kind === "reblog" ? `reblogged on ${s}` : `posted to ${s}`);
 
 // Liked, favourited or reposted work: "by @artist" (retweets and reblogs: "from @name") under the title (meta.account, meta.account_url) instead of "via @artist" in the top line.
-const BYLINE = new Set(["soundcloud", "x", "tumblr"]);
 const by = (i: Item, word = "by") => `<p class="meta">${word} <a href="${esc(safe(String(i.meta.account_url)))}" rel="noopener">@${esc(String(i.meta.account))}</a></p>`;
 // "via @name": the profile or publication posted to, when the fetcher recorded one (meta.account, meta.account_url).
 const via = (i: Item) => {
-  if (i.kind === "reblog" && BYLINE.has(i.source)) return ""; // shown under the title instead
+  if (i.kind === "reblog" && SRC[i.source]?.byline) return ""; // shown under the title instead
   const { account, account_url } = i.meta as { account?: string; account_url?: string };
   return account ? ` via ${account_url ? `<a href="${esc(safe(account_url))}" rel="noopener">@${esc(account)}</a>` : `@${esc(account)}`}` : "";
 };
 
 // Per-source presentation, all optional. page: false = no /p/ page, the date links straight to the original. mention/hashtag: link builders.
 // body: own renderer (undefined falls through to plain text). lead: the verb in the meta line (undefined falls through). preview: cap link-preview size.
-// search: false = keep the text out of site search.
+// search: false = keep the text out of site search. noun, split: see sourceRows. byline: reblogs name their author under the title (the body calls by()).
 type View = {
   page?: false;
   mention?: (user: string) => string;
@@ -126,9 +130,14 @@ type View = {
   lead?: (i: Item, s: string) => string | undefined;
   preview?: (i: Item) => boolean;
   search?: (i: Item) => boolean;
+  noun?: string;
+  split?: true;
+  byline?: true;
 };
 const SRC: Record<string, View> = {
   x: {
+    noun: "retweets",
+    byline: true,
     page: false, // tweets are just text and a link
     mention: (u) => `https://x.com/${u}`,
     hashtag: (t) => `https://x.com/hashtag/${encodeURIComponent(t)}`,
@@ -137,6 +146,7 @@ const SRC: Record<string, View> = {
   },
   bluesky: { page: false },
   lastfm: {
+    noun: "loved",
     body: (i) => (i.kind === "activity" ? plays(i) : undefined),
     lead: (i, s) => (i.kind === "activity" ? `listened on ${s}` : `loved on ${s}`),
     search: (i) => i.kind !== "activity", // the per-day artist/song lists would fill the results with rollups
@@ -146,10 +156,17 @@ const SRC: Record<string, View> = {
     preview: (i) => i.meta.block_type !== "Image", // Image blocks stay full size
   },
   soundcloud: { // likes are stored as reblogs: "liked on soundcloud", with the artist under the title instead of "via @artist"
+    noun: "likes",
+    split: true,
+    byline: true,
     lead: (i, s) => (i.kind === "reblog" ? `liked on ${s}` : undefined),
     body: (i) => (i.kind === "reblog" ? by(i) : undefined),
   },
-  tumblr: { body: (i) => (i.kind === "reblog" ? by(i, "from") + paragraphs(i.text, i.source) : undefined) },
+  tumblr: {
+    noun: "reblogs",
+    byline: true,
+    body: (i) => (i.kind === "reblog" ? by(i, "from") + paragraphs(i.text, i.source) : undefined),
+  },
   synesthesia: { page: false }, // the note has its own page on synesthesia.club (meta.post_url)
   manual: { lead: () => "posted", preview: () => true }, // OpenGraph unfurls
 };
