@@ -24,8 +24,10 @@ export const clip = (text: string, n: number) => {
 export const title = (i: Item) => i.title || clip(i.text, 80) || i.id;
 // Only http(s) links are rendered as hrefs (no javascript: URLs from feed data).
 const safe = (u: string) => (/^https?:\/\//i.test(u) ? u : "#");
+// The post on its source: usually url (the title's link), unless the source says otherwise (SRC.post).
+const original = (i: Item) => SRC[i.source]?.post?.(i) ?? i.url;
 // Where an item's date, and its feed entry, should point.
-export const entryUrl = (i: Item) => (hasPage(i) ? abs(permalink(i)) : safe(i.url) !== "#" ? i.url : abs(BASE + "/"));
+export const entryUrl = (i: Item) => (hasPage(i) ? abs(permalink(i)) : safe(original(i)) !== "#" ? original(i) : abs(BASE + "/"));
 const when = (iso: string) =>
   new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", dateStyle: "medium", timeStyle: "short" }).format(new Date(iso));
 // Bare http(s) URLs become links (text is escaped first, so a URL can't break out of the attribute); trailing punctuation stays outside the link.
@@ -85,7 +87,8 @@ const BODY: Record<ItemType, (i: Item) => string> = { post: plain, video: plain,
 
 const dateLink = (i: Item) => {
   const t = `<time datetime="${i.published_at}">${when(i.published_at)}</time>`;
-  return hasPage(i) ? `<a href="${permalink(i)}">${t}</a>` : safe(i.url) !== "#" ? `<a href="${esc(i.url)}" rel="noopener">${t}</a>` : t;
+  const url = original(i);
+  return hasPage(i) ? `<a href="${permalink(i)}">${t}</a>` : safe(url) !== "#" ? `<a href="${esc(url)}" rel="noopener">${t}</a>` : t;
 };
 
 // Sources whose reblogs get their own browse row and page, named for what they are ("soundcloud likes"). Sources not listed keep everything under one row.
@@ -114,6 +117,7 @@ const via = (i: Item) => {
 
 // Per-source presentation, all optional. page: false = no /p/ page, the date links straight to the original. mention/hashtag: link builders.
 // body: own renderer (undefined falls through to plain text). lead: the verb in the meta line (undefined falls through). preview: cap link-preview size.
+// post: the post on the source, when it differs from url.
 // search: false = keep the text out of site search.
 type View = {
   page?: false;
@@ -123,6 +127,7 @@ type View = {
   lead?: (i: Item, s: string) => string | undefined;
   preview?: (i: Item) => boolean;
   search?: (i: Item) => boolean;
+  post?: (i: Item) => string | undefined;
 };
 const SRC: Record<string, View> = {
   x: {
@@ -147,6 +152,14 @@ const SRC: Record<string, View> = {
     body: (i) => (i.kind === "reblog" ? by(i) : undefined),
   },
   tumblr: { body: (i) => (i.kind === "reblog" ? by(i, "from") + paragraphs(i.text, i.source) : undefined) },
+  synesthesia: {
+    page: false, // the note has its own page on synesthesia.club
+    // url is the song on Spotify; the note lives on my track page (notes on anything else already have a synesthesia url)
+    post: (i) => {
+      const track = i.url.match(/^https:\/\/open\.spotify\.com\/track\/(\w+)$/)?.[1];
+      return track ? `https://www.synesthesia.club/profile/${config.sources.synesthesia.user_id}/tracks/${track}` : undefined;
+    },
+  },
   manual: { lead: () => "posted", preview: () => true }, // OpenGraph unfurls
 };
 export const searchText = (i: Item) => `${i.title ?? ""} ${SRC[i.source]?.search?.(i) === false ? "" : i.text} ${i.tags.join(" ")} ${i.meta.account ?? ""} ${i.meta.reblog_from ?? ""}`.toLowerCase(); // account: the artist or publication; reblog_from: who I reblogged
