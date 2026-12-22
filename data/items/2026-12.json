@@ -1,5 +1,55 @@
 [
   {
+    "kind": "reblog",
+    "images": [
+      "https://d2w9rnfcy7mm78.cloudfront.net/54683389/original_8bd02adba8d5fe9102facc5a7b2c449a.png?1797897610"
+    ],
+    "tags": [],
+    "visibility": "public",
+    "meta": {
+      "block_type": "Link",
+      "own": true,
+      "source_url": "https://siyangsun.github.io/courtyard/lite/gear-i-use",
+      "channel": {
+        "title": "☉ miscellaneous list of lists (of lists?)",
+        "url": "https://www.are.na/siyang/miscellaneous-list-of-lists-of-lists"
+      }
+    },
+    "id": "arena:113724369",
+    "source": "arena",
+    "type": "block",
+    "title": "Gear I Use",
+    "text": "Nov 24, 20262 min read",
+    "url": "https://www.are.na/block/54683389",
+    "published_at": "2026-12-22T00:00:05.000Z",
+    "fetched_at": "2026-12-22T02:54:01.259Z"
+  },
+  {
+    "kind": "reblog",
+    "images": [
+      "https://d2w9rnfcy7mm78.cloudfront.net/54683385/original_6da4f7d301445e18cb16d8ae2e74e37c.png?1797897595"
+    ],
+    "tags": [],
+    "visibility": "public",
+    "meta": {
+      "block_type": "Link",
+      "own": true,
+      "source_url": "https://siyangsun.github.io/courtyard/lite/internet-impermanence",
+      "channel": {
+        "title": "☉ test file types",
+        "url": "https://www.are.na/siyang/test-file-types"
+      }
+    },
+    "id": "arena:113724362",
+    "source": "arena",
+    "type": "block",
+    "title": "Internet impermanence",
+    "text": "Apr 30, 20241 min read",
+    "url": "https://www.are.na/block/54683385",
+    "published_at": "2026-12-21T23:59:51.000Z",
+    "fetched_at": "2026-12-22T02:54:01.259Z"
+  },
+  {
     "kind": "post",
     "images": [
       "https://pbs.twimg.com/media/HaF4EUka4AAsJij.png",
