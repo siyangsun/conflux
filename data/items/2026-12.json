@@ -1,5 +1,30 @@
 [
   {
+    "kind": "reblog",
+    "images": [
+      "https://d2w9rnfcy7mm78.cloudfront.net/54905315/original_9509f93d929089c2987783cf655d33a8.png?1798419809"
+    ],
+    "tags": [],
+    "visibility": "public",
+    "meta": {
+      "block_type": "Link",
+      "own": true,
+      "source_url": "https://en.wikipedia.org/wiki/Supergraphics",
+      "channel": {
+        "title": "⍕ wikipedia frontlog",
+        "url": "https://www.are.na/siyang/wikipedia-frontlog"
+      }
+    },
+    "id": "arena:114257747",
+    "source": "arena",
+    "type": "block",
+    "title": "Supergraphics - Wikipedia",
+    "text": "From Wikipedia, the free encyclopedia",
+    "url": "https://www.are.na/block/54905315",
+    "published_at": "2026-12-28T01:03:21.000Z",
+    "fetched_at": "2026-12-28T02:22:50.440Z"
+  },
+  {
     "kind": "activity",
     "images": [],
     "tags": [],
