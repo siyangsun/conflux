@@ -1,7 +1,7 @@
 {
   "substack": {
-    "last_error": null,
-    "failing_since": null,
+    "last_error": "https://unevenlyeven.substack.com/feed -> HTTP 403 (server=cloudflare cf-mitigated=challenge cf-ray=a70fcf7ab9769393-IAD) <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/htm",
+    "failing_since": "2026-12-28T10:16:30.073Z",
     "feeds": {
       "https://sump.substack.com/feed": {
         "etag": "W/\"20398-6sOs3tuOp3626FABKkW6S+CuhjI\""
@@ -22,7 +22,7 @@
   "arena": {
     "last_error": null,
     "failing_since": null,
-    "cursor": "2026-12-28T01:03:29Z"
+    "cursor": "2026-12-28T06:18:23Z"
   },
   "manual": {
     "last_error": null,
@@ -196,7 +196,7 @@
     }
   },
   "github": {
-    "cursor": "2026-12-26",
+    "cursor": "2026-12-27",
     "last_error": null,
     "failing_since": null
   },
@@ -217,7 +217,7 @@
       "https://siyangsun.medium.com/feed": {},
       "https://bsky.app/profile/siyang.bsky.social/rss": {},
       "https://www.pi.fyi/u/siyang/rss/xml": {
-        "last_modified": "Mon, 28 Dec 2026 02:22:49 GMT"
+        "last_modified": "Mon, 28 Dec 2026 10:16:30 GMT"
       }
     }
   },
