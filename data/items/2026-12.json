@@ -1,5 +1,20 @@
 [
   {
+    "kind": "post",
+    "images": [],
+    "tags": [],
+    "visibility": "public",
+    "meta": {},
+    "id": "github:repo:nice-essentials",
+    "source": "github",
+    "type": "repo",
+    "title": "nice-essentials",
+    "text": "template project for rust nice-plug",
+    "url": "https://github.com/siyangsun/nice-essentials",
+    "published_at": "2026-12-30T15:14:14.000Z",
+    "fetched_at": "2026-12-30T20:10:57.628Z"
+  },
+  {
     "kind": "reblog",
     "images": [],
     "tags": [],
