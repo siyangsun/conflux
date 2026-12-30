@@ -54,11 +54,15 @@ const result = (r) => {
     if (!rows || !words.length) return;
     for (const r of rows.filter((r) => words.every((w) => r[4].includes(w))).slice(0, 100)) out.append(result(r));
   };
-  q.addEventListener("input", run);
+  q.value = new URLSearchParams(location.search).get("q") || ""; // the query lives in the URL, so Back restores it
+  q.addEventListener("input", () => {
+    history.replaceState(null, "", q.value ? "?q=" + encodeURIComponent(q.value) : location.pathname);
+    run();
+  });
   fetch(q.dataset.src).then((r) => r.json()).then((j) => { rows = j; run(); });
 })();
 
-// On this day: today's month-day file (built per day, see src/build/index.ts) holds the rendered posts of every year; show the earlier years. Dates are UTC.
+// On this day: today's month-day file (built per day, see src/build/index.ts) holds the rendered posts of every year; show the earlier years. Files are keyed by New York date.
 (() => {
   const box = document.getElementById("today");
   if (!box) return;

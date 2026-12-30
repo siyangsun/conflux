@@ -1,5 +1,6 @@
 import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { config } from "../config.ts";
+import { dayOf } from "../fetchers/github.ts";
 import { fullPosts } from "../fetchers/substack.ts";
 import { loadAll } from "../store.ts";
 import type { Item } from "../types.ts";
@@ -36,7 +37,7 @@ const VIEWS = [
   { name: "reblogs", path: "reblogs/", list: items.filter((i) => i.kind === "reblog") },
   { name: "all activity", path: "all/", list: items },
 ];
-const monthsOf = (list: Item[]) => Object.entries(Object.groupBy(list, (i) => i.published_at.slice(0, 7))) as [string, Item[]][];
+const monthsOf = (list: Item[]) => Object.entries(Object.groupBy(list, (i) => dayOf(i.published_at).slice(0, 7))) as [string, Item[]][];
 const months = VIEWS.map((v) => new Set(monthsOf(v.list).map(([m]) => m)));
 
 for (const v of VIEWS) {
@@ -97,14 +98,14 @@ ${i.images[0] ? `<meta property="og:image" content="${esc(i.images[0])}">` : ""}
 }
 
 // Search: one JSON row per item [label, link, lead, date, lowercase text], filtered in the browser (site/site.js). ponytail: fine to a few thousand items; shard or add Pagefind past ~10k.
-writeFileSync(`${OUT}/search.json`, JSON.stringify(items.map((i) => [i.title || clip(i.text, 280) || i.id, entryUrl(i), lead(i, i.source), i.published_at.slice(0, 10), searchText(i)])));
+writeFileSync(`${OUT}/search.json`, JSON.stringify(items.map((i) => [i.title || clip(i.text, 280) || i.id, entryUrl(i), lead(i, i.source), dayOf(i.published_at), searchText(i)])));
 write("search", page(`Search · ${SITE}`, `<h2 class="list">Search</h2><input id="q" type="search" placeholder="search ${items.length} items" autofocus data-src="${BASE}/search.json"><ul id="results"></ul>`));
 
 // "On this day": site/site.js loads today's month-day file. 404.html is served by Pages for any missing path.
 // One small JSON per month-day (posts and reblogs, not activity), [[year, rendered items]...] newest year first: the same markup as the feeds, with full text, links and images.
 mkdirSync(`${OUT}/today`, { recursive: true });
-for (const [md, list] of Object.entries(Object.groupBy(items.filter((i) => i.kind !== "activity"), (i) => i.published_at.slice(5, 10)))) {
-  const years = Object.entries(Object.groupBy(list!, (i) => i.published_at.slice(0, 4))).sort().reverse();
+for (const [md, list] of Object.entries(Object.groupBy(items.filter((i) => i.kind !== "activity"), (i) => dayOf(i.published_at).slice(5)))) {
+  const years = Object.entries(Object.groupBy(list!, (i) => dayOf(i.published_at).slice(0, 4))).sort().reverse();
   writeFileSync(`${OUT}/today/${md}.json`, JSON.stringify(years.map(([y, l]) => [y, l!.map(renderItem).join("\n")])));
 }
 write("today", page(`On this day · ${SITE}`, `<h2 class="list">On this day</h2><div id="today" data-src="${BASE}/today/"></div>`));

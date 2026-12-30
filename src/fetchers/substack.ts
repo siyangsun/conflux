@@ -42,8 +42,8 @@ export async function fullPosts(names: string[]) {
 const substack: Fetcher = async (cfg, prev) => {
   const now = new Date().toISOString();
   const name = (u: string) => u.match(/^https:\/\/([^.]+)\./)![1];
-  const { fresh, state } = await getEach((cfg.names as string[]).map((n) => `https://${n}.substack.com/feed`), prev);
-  return { items: fresh.flatMap(([u, xml]) => parse(xml, now, name(u))), state };
+  const { fresh, state, error } = await getEach((cfg.names as string[]).map((n) => `https://${n}.substack.com/feed`), prev);
+  return { items: fresh.flatMap(([u, xml]) => parse(xml, now, name(u))), state, error };
 };
 
 export const required = ["names"];

@@ -2,11 +2,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { addItems, loadAll } from "./store.ts";
+import { addItems, loadAll, update } from "./store.ts";
 import type { Item } from "./types.ts";
 
 const mk = (id: string, published_at: string): Item => ({
-  id, source: "t", type: "post", text: "x", url: "https://x", published_at,
+  id, source: "t", type: "post", kind: "post", text: "x", url: "https://x", published_at,
   fetched_at: published_at, images: [], tags: [], visibility: "public", meta: {},
 });
 
@@ -34,4 +34,12 @@ test("a corrupted shard stops the run instead of reading as an empty store", () 
   writeFileSync(`${dir}/2026-01.json`, "<<<<<<< conflict");
   assert.throws(() => loadAll(dir), SyntaxError);
   assert.deepEqual(loadAll(`${dir}/missing`), []);
+});
+
+test("an edited item that was hidden stays hidden", () => {
+  const dir = mkdtempSync(`${tmpdir()}/dump-`);
+  addItems([{ ...mk("t:1", "2026-10-01T00:00:00Z"), rev: "a" }], dir);
+  update(new Set(["t:1"]), { visibility: "hidden" }, dir);
+  addItems([{ ...mk("t:1", "2026-10-01T00:00:00Z"), rev: "b" }], dir);
+  assert.deepEqual(loadAll(dir).map((i) => [i.rev, i.visibility]), [["b", "hidden"]]);
 });

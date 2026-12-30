@@ -9,9 +9,14 @@
     "build": "node src/build/index.ts",
     "hide": "node src/hide.ts",
     "preview": "BASE_PATH= node src/build/index.ts && npx --yes serve _site",
+    "typecheck": "tsc",
     "test": "node --test \"src/**/*.test.ts\""
   },
   "dependencies": {
     "fast-xml-parser": "^5.11.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^7.1.2"
   }
 }

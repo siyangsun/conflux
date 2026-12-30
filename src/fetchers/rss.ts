@@ -37,12 +37,12 @@ export function parse(xml: string, now: string, source: string, short = false): 
 const rss: Fetcher = async (cfg, prev) => {
   const now = new Date().toISOString();
   const feeds = cfg.feeds as { source: string; url: string; full?: boolean }[];
-  const { fresh, state } = await getEach(feeds.map((f) => f.url), prev);
+  const { fresh, state, error } = await getEach(feeds.map((f) => f.url), prev);
   const items = fresh.flatMap(([u, xml]) => {
     const f = feeds.find((f) => f.url === u)!;
     return parse(xml, now, f.source, f.full);
   });
-  return { items: items.filter((i) => !cfg.skip?.includes(i.id)), state }; // skip: item ids I deleted, never stored
+  return { items: items.filter((i) => !cfg.skip?.includes(i.id)), state, error }; // skip: item ids I deleted, never stored
 };
 
 export const required = ["feeds"];

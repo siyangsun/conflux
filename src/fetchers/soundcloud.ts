@@ -57,8 +57,8 @@ export const feedUrl = (userId: string, before?: string) =>
   `https://feeds.soundcloud.com/users/soundcloud:users:${userId}/sounds.rss${before ? `?before=${before}` : ""}`;
 const soundcloud: Fetcher = async (cfg, prev) => {
   const now = new Date().toISOString();
-  const { fresh, state } = await getEach((cfg.user_ids as string[]).map((id) => feedUrl(id)), prev);
-  return { items: fresh.flatMap(([, xml]) => parse(xml, now)), state };
+  const { fresh, state, error } = await getEach((cfg.user_ids as string[]).map((id) => feedUrl(id)), prev);
+  return { items: fresh.flatMap(([, xml]) => parse(xml, now)), state, error };
 };
 
 export const required = ["user_ids"];

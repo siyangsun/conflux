@@ -57,12 +57,15 @@ export const feedFetcher =
   };
 
 // Several feeds, one source: conditional GET per URL. Returns [url, xml] for the feeds that changed, plus the updated per-feed cache.
+// A failing feed keeps its old cache and is reported in `error`; the others still come through.
 export async function getEach(urls: string[], prev: SourceState) {
   const feeds = { ...prev.feeds };
-  const fresh = (await Promise.all(urls.map(async (u) => {
+  const results = await Promise.allSettled(urls.map(async (u) => {
     const r = await get(u, feeds[u] ?? {});
     if (r) feeds[u] = r.cache;
     return r && ([u, r.text] as const);
-  }))).filter((x) => x !== null);
-  return { fresh, state: { feeds } };
+  }));
+  const fresh = results.flatMap((r) => (r.status === "fulfilled" && r.value ? [r.value] : []));
+  const error = results.flatMap((r) => (r.status === "rejected" ? [String(r.reason?.message ?? r.reason)] : [])).join("; ");
+  return { fresh, state: { feeds }, error: error || undefined };
 }

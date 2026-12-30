@@ -38,18 +38,18 @@ let persist = false; // state that must be saved even when no items were added. 
 jobs.forEach(([name], i) => {
   const r = results[i];
   const prev = state[name] ?? {};
+  let error: string | undefined;
   if (r.status === "fulfilled") {
     incoming.push(...r.value.items);
     remove.push(...(r.value.remove ?? []));
     persist ||= !!r.value.persist; // first-run baselines
-    if (prev.failing_since) notes.push(`${name} recovered`);
-    state[name] = { ...prev, ...r.value.state, last_error: null, failing_since: null };
-  } else {
-    const msg = String(r.reason?.message ?? r.reason);
-    console.error(`::warning::${name} failed: ${msg}`);
+    error = r.value.error; // some of its feeds failed
+  } else error = String(r.reason?.message ?? r.reason);
+  if (error) {
+    console.error(`::warning::${name} failed: ${error}`);
     if (!prev.failing_since) notes.push(`${name} failing`);
-    state[name] = { ...prev, last_error: msg, failing_since: prev.failing_since ?? now };
-  }
+  } else if (prev.failing_since) notes.push(`${name} recovered`);
+  state[name] = { ...prev, ...(r.status === "fulfilled" && r.value.state), last_error: error ?? null, failing_since: error ? prev.failing_since ?? now : null };
 });
 
 const t1 = performance.now();

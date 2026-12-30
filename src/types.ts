@@ -37,4 +37,4 @@ export type SourceState = {
 export type Fetcher = (
   cfg: Record<string, any>,
   prev: SourceState,
-) => Promise<{ items: Item[]; state: Partial<SourceState>; persist?: boolean; remove?: string[] }>;
+) => Promise<{ items: Item[]; state: Partial<SourceState>; persist?: boolean; remove?: string[]; error?: string }>; // error: partial failure, items still count

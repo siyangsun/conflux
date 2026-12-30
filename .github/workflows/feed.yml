@@ -8,7 +8,7 @@ on:
       timezone: "America/New_York"
   push:
     branches: [main]
-    paths: [src/**, site/**, config/**, posts/**, .github/workflows/**]
+    paths: [src/**, site/**, config/**, posts/**, .github/workflows/**, package*.json, tsconfig.json]
   workflow_dispatch:
 concurrency:
   group: feed
@@ -26,12 +26,12 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: 24, cache: npm }
       - run: npm ci
       - if: github.event_name == 'push'
-        run: npm test
+        run: npm run typecheck && npm test
       - id: fetch
         run: node src/run.ts
         env:
@@ -73,9 +73,9 @@ jobs:
       - if: steps.gate.outputs.go == 'true'
         run: npm run build
       - if: steps.gate.outputs.go == 'true'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
       - id: deploy
         if: steps.gate.outputs.go == 'true'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
         with:
           timeout: 240000 # 4 min instead of the 10 min default

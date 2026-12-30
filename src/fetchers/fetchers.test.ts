@@ -339,3 +339,13 @@ test("dueDaily: 20h since the last check on schedule, always by hand, never on p
   assert.equal(dueDaily(prev, "workflow_dispatch", at), true);
   assert.equal(dueDaily({}, "push", at), false);
 });
+
+test("getEach: one failing feed is reported and the others still come through", async (t) => {
+  const { getEach } = await import("../feed.ts");
+  t.mock.method(globalThis, "fetch", async (u: string) => new Response("ok", { status: u.includes("bad") ? 403 : 200 }));
+  t.mock.method(globalThis, "setTimeout", (f: () => void) => f()); // skip the retry backoff
+  const r = await getEach(["https://good", "https://bad"], {});
+  assert.deepEqual(r.fresh, [["https://good", "ok"]]);
+  assert.match(r.error!, /bad -> HTTP 403/);
+  assert.deepEqual(Object.keys(r.state.feeds), ["https://good"]);
+});

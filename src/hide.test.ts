@@ -7,7 +7,7 @@ import { addItems, loadAll, update } from "./store.ts";
 import type { Item } from "./types.ts";
 
 const mk = (id: string, url = "https://o/" + id): Item => ({
-  id, source: "t", type: "post", text: "x", url, published_at: "2026-10-01T00:00:00Z",
+  id, source: "t", type: "post", kind: "post", text: "x", url, published_at: "2026-10-01T00:00:00Z",
   fetched_at: "2026-10-01T00:00:00Z", images: [], tags: [], visibility: "public", meta: {},
 });
 

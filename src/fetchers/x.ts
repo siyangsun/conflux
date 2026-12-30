@@ -44,7 +44,7 @@ const x: Fetcher = async (cfg, prev) => {
     headers: { "user-agent": UA, authorization: `Bearer ${process.env.X_BEARER_TOKEN}` },
     signal: AbortSignal.timeout(20_000),
   });
-  if (!res.ok) throw new Error(`x -> HTTP ${res.status}`);
+  if (!res.ok) throw new Error(`x -> HTTP ${res.status} ${(await res.text()).slice(0, 120)}`);
   const json: any = await res.json();
   return { items: parse(json, cfg.handle, new Date().toISOString()), state: { cursor: json.meta?.newest_id ?? prev.cursor } };
 };

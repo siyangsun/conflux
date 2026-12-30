@@ -57,7 +57,7 @@ function embed(e: NonNullable<Item["embed"]>, click = false): string {
   }
   return "";
 }
-const img = (u: string) => `<img src="${esc(u)}" loading="lazy" alt="" onerror="this.remove()">`;
+const img = (u: string, alt: string) => `<img src="${esc(u)}" loading="lazy" alt="${esc(alt)}" onerror="this.remove()">`;
 
 const siteUpdate = (i: Item) => {
   const pages = (i.meta.pages as { title: string; url: string; status: string }[] | undefined) ?? [];
@@ -173,7 +173,7 @@ const SRC: Record<string, View> = {
 export const searchText = (i: Item) => `${i.title ?? ""} ${SRC[i.source]?.search?.(i) === false ? "" : i.text} ${i.tags.join(" ")} ${i.meta.account ?? ""} ${i.meta.reblog_from ?? ""}`.toLowerCase(); // account: the artist or publication; reblog_from: who I reblogged
 
 export function renderItem(i: Item): string {
-  const media = (i.embed && embed(i.embed, i.kind === "reblog")) || i.images.map(img).join("");
+  const media = (i.embed && embed(i.embed, i.kind === "reblog")) || i.images.map((u) => img(u, i.title || i.text ? "" : `image from ${i.source}`)).join(""); // only a bare picture needs a description
   const clip = i.meta.clip === "video" || i.meta.clip === "gif" ? `<p class="meta"><a href="${esc(safe(i.url))}" rel="noopener">▶ ${i.meta.clip} (watch on ${esc(i.source)})</a></p>` : "";
   const linked = i.tags.filter(slug); // symbol-only tags slug to "" and get no page
   const tags = linked.length ? `<p class="tags">${linked.map((t) => `<a href="${BASE}/tag/${slug(t)}/">#${esc(t)}</a>`).join(" ")}</p>` : "";

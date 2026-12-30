@@ -25,7 +25,7 @@ async function call(method: string, params: Record<string, string>): Promise<any
   if (!key) throw new Error("LASTFM_API_KEY is not set");
   const q = new URLSearchParams({ method, api_key: key, format: "json", ...params });
   const res = await fetch(`https://ws.audioscrobbler.com/2.0/?${q}`, { headers: { "user-agent": UA }, signal: AbortSignal.timeout(20_000) });
-  if (!res.ok) throw new Error(`lastfm -> HTTP ${res.status}`); // not the URL: it contains the key
+  if (!res.ok) throw new Error(`lastfm -> HTTP ${res.status} ${(await res.text()).slice(0, 120)}`); // not the URL: it contains the key
   return res.json();
 }
 export const page = (username: string, n: number, limit: number) => call("user.getLovedTracks", { user: username, limit: String(limit), page: String(n) });

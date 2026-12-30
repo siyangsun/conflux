@@ -32,7 +32,7 @@ export function addItems(incoming: Item[], dir = DIR, remove: string[] = []) {
     if (old && !(i.rev && i.rev !== old.rev)) continue;
     if (old) { touched.add(month(old)); changed++; } else added.push(i);
     touched.add(month(i));
-    stored.set(i.id, i);
+    stored.set(i.id, old ? { ...i, visibility: old.visibility } : i); // an edit must not unhide
   }
   for (const id of remove) {
     const old = stored.get(id);
