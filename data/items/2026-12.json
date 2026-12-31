@@ -1,5 +1,53 @@
 [
   {
+    "kind": "activity",
+    "images": [],
+    "tags": [],
+    "visibility": "public",
+    "meta": {
+      "repos": [
+        {
+          "name": "movietime",
+          "url": "https://github.com/siyangsun/movietime",
+          "count": 9
+        },
+        {
+          "name": "nice-essentials",
+          "url": "https://github.com/siyangsun/nice-essentials",
+          "count": 2
+        },
+        {
+          "name": "yclip",
+          "url": "https://github.com/siyangsun/yclip",
+          "count": 2
+        },
+        {
+          "name": "conflux",
+          "url": "https://github.com/siyangsun/conflux",
+          "count": 1
+        },
+        {
+          "name": "skill-ablation",
+          "url": "https://github.com/siyangsun/skill-ablation",
+          "count": 1
+        },
+        {
+          "name": "vst",
+          "url": "https://github.com/siyangsun/vst",
+          "count": 1
+        }
+      ]
+    },
+    "id": "github:commits:2026-12-30",
+    "source": "github",
+    "type": "commits",
+    "title": "16 commits in 6 repos",
+    "text": "movietime (9)\nnice-essentials (2)\nyclip (2)\nconflux (1)\nskill-ablation (1)\nvst (1)",
+    "url": "https://github.com/siyangsun",
+    "published_at": "2026-12-30T23:34:37.000Z",
+    "fetched_at": "2026-12-31T08:01:24.145Z"
+  },
+  {
     "kind": "post",
     "images": [],
     "tags": [],

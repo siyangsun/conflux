@@ -1,6 +1,6 @@
 {
   "substack": {
-    "last_error": "https://unevenlyeven.substack.com/feed -> HTTP 403 (server=cloudflare cf-mitigated=challenge cf-ray=a723b10468b2d143-IAD) <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/htm",
+    "last_error": "https://sump.substack.com/feed -> HTTP 403 (server=cloudflare cf-mitigated=challenge cf-ray=a727c1b40df6ebe9-SJC) <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/htm; https://unevenlyeven.substack.com/feed -> HTTP 403 (server=cloudflare cf-mitigated=challenge cf-ray=a727c1b40a46fa76-SJC) <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/htm",
     "failing_since": "2026-12-28T10:16:30.073Z",
     "feeds": {
       "https://sump.substack.com/feed": {
@@ -196,7 +196,7 @@
     }
   },
   "github": {
-    "cursor": "2026-12-29",
+    "cursor": "2026-12-30",
     "last_error": null,
     "failing_since": null
   },
@@ -206,7 +206,7 @@
     "failing_since": null
   },
   "lastfm": {
-    "last_error": "lastfm -> HTTP 403",
+    "last_error": "lastfm -> HTTP 403 {\"message\":\"Pro Required - The owner of this API key must have an active Pro subscription to call this method\",\"error\":3",
     "failing_since": "2026-12-02T04:17:01.366Z",
     "cursor": "2026-11-29"
   },
@@ -217,7 +217,7 @@
       "https://siyangsun.medium.com/feed": {},
       "https://bsky.app/profile/siyang.bsky.social/rss": {},
       "https://www.pi.fyi/u/siyang/rss/xml": {
-        "last_modified": "Wed, 30 Dec 2026 20:10:58 GMT"
+        "last_modified": "Thu, 31 Dec 2026 08:01:24 GMT"
       }
     }
   },
