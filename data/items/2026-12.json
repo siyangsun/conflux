@@ -1,5 +1,72 @@
 [
   {
+    "kind": "reblog",
+    "images": [],
+    "tags": [],
+    "visibility": "public",
+    "meta": {
+      "block_type": "Text",
+      "channel": {
+        "title": "࿏ this is water",
+        "url": "https://www.are.na/siyang/this-is-water-761dfmalw5i"
+      }
+    },
+    "id": "arena:114600483",
+    "source": "arena",
+    "type": "block",
+    "title": "Frank Herbert, Dune",
+    "text": "The mystery of life isn't a problem to solve, but a reality to experience.",
+    "url": "https://www.are.na/block/13749763",
+    "published_at": "2026-12-31T17:57:52.000Z",
+    "fetched_at": "2026-12-31T20:29:27.702Z"
+  },
+  {
+    "kind": "reblog",
+    "images": [
+      "https://d2w9rnfcy7mm78.cloudfront.net/23435717/original_a6ee242af1dd4e60679c5b9afea49be3.jpg?1693682962"
+    ],
+    "tags": [],
+    "visibility": "public",
+    "meta": {
+      "block_type": "Image",
+      "channel": {
+        "title": "࿏ this is water",
+        "url": "https://www.are.na/siyang/this-is-water-761dfmalw5i"
+      }
+    },
+    "id": "arena:114600433",
+    "source": "arena",
+    "type": "block",
+    "title": "a0693726936_65.jfif",
+    "text": "",
+    "url": "https://www.are.na/block/23435717",
+    "published_at": "2026-12-31T17:56:50.000Z",
+    "fetched_at": "2026-12-31T20:29:27.702Z"
+  },
+  {
+    "kind": "reblog",
+    "images": [
+      "https://d2w9rnfcy7mm78.cloudfront.net/55069612/original_cf35d28f062ba4f32bf5b1bdf4539892.jpg?1798730596"
+    ],
+    "tags": [],
+    "visibility": "public",
+    "meta": {
+      "block_type": "Image",
+      "channel": {
+        "title": "࿏ it wasn't cold enough",
+        "url": "https://www.are.na/siyang/it-wasn-t-cold-enough"
+      }
+    },
+    "id": "arena:114600394",
+    "source": "arena",
+    "type": "block",
+    "title": "Paul Klee - dance of the moth",
+    "text": "",
+    "url": "https://www.are.na/block/55069612",
+    "published_at": "2026-12-31T17:56:22.000Z",
+    "fetched_at": "2026-12-31T20:29:27.702Z"
+  },
+  {
     "kind": "activity",
     "images": [],
     "tags": [],
@@ -46,6 +113,42 @@
     "url": "https://github.com/siyangsun",
     "published_at": "2026-12-30T23:34:37.000Z",
     "fetched_at": "2026-12-31T08:01:24.145Z"
+  },
+  {
+    "kind": "post",
+    "images": [],
+    "tags": [],
+    "visibility": "public",
+    "meta": {
+      "account": "sump",
+      "account_url": "https://sump.substack.com"
+    },
+    "id": "substack:sump:projects-july-september-2026",
+    "source": "substack",
+    "type": "post",
+    "title": "projects july-september 2026",
+    "text": "vaguely chronological",
+    "url": "https://sump.substack.com/p/projects-july-september-2026",
+    "published_at": "2026-12-30T22:11:55.000Z",
+    "fetched_at": "2026-12-31T20:29:27.178Z"
+  },
+  {
+    "kind": "post",
+    "images": [],
+    "tags": [],
+    "visibility": "public",
+    "meta": {
+      "account": "sump",
+      "account_url": "https://sump.substack.com"
+    },
+    "id": "substack:sump:devlog-backfill-h1-2026",
+    "source": "substack",
+    "type": "post",
+    "title": "devlog backfill h1 2026",
+    "text": "so i can forget about it",
+    "url": "https://sump.substack.com/p/devlog-backfill-h1-2026",
+    "published_at": "2026-12-30T21:12:03.000Z",
+    "fetched_at": "2026-12-31T20:29:27.178Z"
   },
   {
     "kind": "post",
