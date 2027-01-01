@@ -1,5 +1,33 @@
 [
   {
+    "kind": "activity",
+    "images": [],
+    "tags": [],
+    "visibility": "public",
+    "meta": {
+      "repos": [
+        {
+          "name": "movietime",
+          "url": "https://github.com/siyangsun/movietime",
+          "count": 4
+        },
+        {
+          "name": "vst",
+          "url": "https://github.com/siyangsun/vst",
+          "count": 1
+        }
+      ]
+    },
+    "id": "github:commits:2026-12-31",
+    "source": "github",
+    "type": "commits",
+    "title": "5 commits in 2 repos",
+    "text": "movietime (4)\nvst (1)",
+    "url": "https://github.com/siyangsun",
+    "published_at": "2026-12-31T19:21:08.000Z",
+    "fetched_at": "2027-01-01T08:53:32.315Z"
+  },
+  {
     "kind": "reblog",
     "images": [],
     "tags": [],
